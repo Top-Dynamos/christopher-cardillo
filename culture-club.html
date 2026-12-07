@@ -97,6 +97,75 @@
     <div class="btns"><a class="btn onlight" href="https://cultureclubftc.com" target="_blank" rel="noopener">Visit cultureclubftc.com</a></div>
   </div>
 </section>
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">What the software has to handle</p>
+    <h2 class="h2">Membership is harder than it looks</h2>
+    <p class="lead">From the outside a membership platform is a sign up form. From the inside it is
+    a set of rules about money, identity and access that all have to agree with each other at every
+    moment.</p>
+    <p>Culture Club by FTC 2.0 is a custom enterprise membership management platform, designed to
+    support operations across more than one location. I translated the operational and commercial
+    requirements into software specifications and application workflows, and directed the build from
+    there.</p>
+    <ul class="rec">
+      <li><span class="k">Lifecycle</span><div><b>Enrolment through renewal</b><span>Enrolment,
+      activation, renewal, billing, tier management and benefits administration, each with its own
+      rules and each able to contradict the others if nobody writes them down
+      carefully.</span></div></li>
+      <li><span class="k">Interfaces</span><div><b>Three audiences, three views</b><span>Customer
+      portals, management dashboards and staff facing interfaces. The same record looks different
+      and permits different actions depending on who is holding it.</span></div></li>
+      <li><span class="k">Credentials</span><div><b>Digital membership and QR</b><span>Requirements
+      for digital membership credentials and QR code functionality, so that a membership can be
+      presented and verified at a door.</span></div></li>
+      <li><span class="k">Money</span><div><b>Payments and signatures</b><span>Integration
+      requirements for payment processing through Stripe and electronic signature through SignWell,
+      specified as requirements and then verified against what was actually
+      implemented.</span></div></li>
+      <li><span class="k">Access</span><div><b>Role based controls</b><span>Role based access
+      control, data security requirements and operational business rules. The boundary cases here
+      are where membership software usually fails.</span></div></li>
+      <li><span class="k">Data</span><div><b>Architecture and administration</b><span>Database
+      architecture, membership management functionality and the administrative systems that keep it
+      consistent.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">How it was built</p>
+        <h2 class="h2">Directed, reviewed, released</h2>
+        <p>Development was AI assisted throughout, using Python, JavaScript, PostgreSQL, SQL and API
+        integrations. My part was the specification, the instruction, the review and the decision
+        about whether something was ready.</p>
+        <p>That meant iterative testing, debugging and regression analysis, quality assurance
+        reviews, and structured instructions for implementation, code review, error correction and
+        architectural improvement. It also meant managing version control, release candidates and
+        production readiness assessments, so that going live was a decision rather than an
+        accident.</p>
+        <p>The club itself is a Brooklyn community for networking, creativity and culture. It is
+        applications only, twenty one or over, and alcohol free, with published membership tiers.
+        The software exists because those rules have to be enforced consistently by something other
+        than memory.</p>
+      </div>
+      <div>
+        <ul class="ticks">
+          <li>Python and JavaScript</li>
+          <li>PostgreSQL and SQL</li>
+          <li>Supabase</li>
+          <li>Stripe for payment processing</li>
+          <li>SignWell for electronic signatures</li>
+          <li>GitHub for source control</li>
+          <li>Render for deployment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 <section class="sec-tight"><div class="wrap"><div class="more"><h2>Keep reading</h2><div class="more-grid"><a href="story.html"><b>Story</b><span>A printing table in Brooklyn, a courtroom, and then a laptop.</span></a><a href="law.html"><b>The law years</b><span>About twenty five years of practice, and what it actually trains you to do.</span></a><a href="ai-evaluation.html"><b>AI evaluation</b><span>Checking what a model produced, and being able to say exactly why it is wrong.</span></a><a href="ai-development.html"><b>Development</b><span>Turning how a business really runs into something that can be built.</span></a></div></div></div></section>

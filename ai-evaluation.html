@@ -112,6 +112,97 @@
     </div>
   </div>
 </section>
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">What each of those actually means</p>
+    <h2 class="h2">Evaluation, line by line</h2>
+    <p class="lead">Capability lists are easy to write and hard to check. So here is what I mean by
+    each one, in enough detail that you can tell whether I have done it.</p>
+    <div class="cards cards-2">
+      <article class="card"><h3>Writing the task, not just grading it</h3>
+      <p>A weak prompt produces an output that cannot be judged. Before I rank anything I want the
+      task to have a defensible answer, a plausible wrong answer, and enough specificity that a
+      model cannot pass by being vague. Writing expert level tasks in law and commerce is work I can
+      do from the inside rather than from a textbook.</p></article>
+      <article class="card"><h3>Comparative ranking that holds up</h3>
+      <p>Ranking two good responses is harder than catching a bad one. The discipline is to decide
+      the criteria before reading, apply them in the same order every time, and record why the loser
+      lost. Preference data is only as good as the consistency behind it.</p></article>
+      <article class="card"><h3>Three different failures, not one</h3>
+      <p>A factual inaccuracy, an unsupported assumption and a logical inconsistency are separate
+      defects with separate fixes, and they get conflated constantly. A claim can be perfectly true
+      and still not follow from what preceded it. Naming the failure correctly is what makes the
+      feedback actionable.</p></article>
+      <article class="card"><h3>Rubrics somebody else can apply</h3>
+      <p>A scoring criterion that only works when I apply it is not a criterion, it is a taste. I
+      write rubrics to be handed to another evaluator and produce the same result, which means
+      defining the boundary cases rather than the obvious ones.</p></article>
+      <article class="card"><h3>Legal and commercial reasoning</h3>
+      <p>This is the part I am genuinely a specialist in. Whether a contractual reading is tenable,
+      whether a risk assessment has missed the exposure that matters, whether a commercial
+      conclusion follows from the figures. Models are fluent in this domain and frequently wrong in
+      it, which is a difficult combination for a non specialist reviewer.</p></article>
+      <article class="card"><h3>Multi stage agent workflows</h3>
+      <p>When a system takes several steps, the final answer can be right while a middle step was
+      wrong, and it can be wrong while every step looked reasonable. Evaluating these means
+      following the chain rather than marking the result, and deciding which step actually carried
+      the error.</p></article>
+      <article class="card"><h3>Research methodology</h3>
+      <p>Developing and validating the method, not only the finding. If the approach cannot be
+      restated, repeated and checked by somebody else, the conclusion is an anecdote with
+      numbers attached.</p></article>
+      <article class="card"><h3>Specifications and generated software</h3>
+      <p>Assessing AI generated functional specifications and code output against what was actually
+      asked for. I have directed three builds this way, which means I know the specific ways a
+      generated specification looks complete and quietly is not.</p></article>
+      <article class="card"><h3>Statistical and predictive workflows</h3>
+      <p>Identifying errors in analytical pipelines: leakage, overfitting, inconsistent data,
+      measures chosen because they flatter the result. I built a predictive system of my own and
+      had to find these in my own work first, which is a more useful education than finding them in
+      somebody else's.</p></article>
+      <article class="card"><h3>Documentation that leads somewhere</h3>
+      <p>A finding with no corrective instruction attached is a complaint. I write up what failed,
+      why it failed and what specific change addresses it, in language a developer or a trainer can
+      act on without a meeting.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">How I grade</p>
+        <h2 class="h2">The order I read in</h2>
+        <p>Claims first. I go through the output and mark every assertion that is doing load
+        bearing work, before I form any view of the whole. It stops a confident opening from
+        colouring everything after it.</p>
+        <p>Support second. For each marked claim: is it supported in the output, supported
+        elsewhere and merely assumed here, or not supported at all. The middle category is where
+        most real problems live.</p>
+        <p>Chain third. Does the conclusion follow from what survived the first two passes, or
+        from what was asserted along the way. These are different things and the difference is
+        usually invisible on a single read.</p>
+        <p>Only then the overall judgment, and only then the score. Reversing that order produces
+        a verdict you then justify, which is the single most common way evaluation goes
+        wrong.</p>
+      </div>
+      <div>
+        <div class="notice">
+          <p>The useful output of an evaluation is not the number. It is the sentence that tells
+          whoever reads it next exactly what to change.</p>
+        </div>
+        <ul class="ticks">
+          <li>Mark the load bearing claims before judging the whole</li>
+          <li>Separate supported, assumed and unsupported</li>
+          <li>Test whether the conclusion follows from what survived</li>
+          <li>Score last, never first</li>
+          <li>Write the corrective instruction, not only the finding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 <section class="sec-tight"><div class="wrap"><div class="more"><h2>Keep reading</h2><div class="more-grid"><a href="story.html"><b>Story</b><span>A printing table in Brooklyn, a courtroom, and then a laptop.</span></a><a href="law.html"><b>The law years</b><span>About twenty five years of practice, and what it actually trains you to do.</span></a><a href="ai-development.html"><b>Development</b><span>Turning how a business really runs into something that can be built.</span></a><a href="built.html"><b>What I built</b><span>Three platforms, owned and specified by me, all of them live.</span></a></div></div></div></section>

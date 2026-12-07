@@ -122,6 +122,96 @@
     </div>
   </div>
 </section>
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">What directing actually involves</p>
+    <h2 class="h2">From a business problem to a running service</h2>
+    <p class="lead">"Directed AI assisted development" is a phrase that could mean almost anything.
+    On my three platforms it meant these things, in this order, repeatedly.</p>
+    <ul class="rec">
+      <li><span class="k">One</span><div><b>Requirements into specification</b><span>Taking an
+      operational and commercial problem and writing it down precisely enough that there is nothing
+      left to interpret. This is where most AI assisted builds are won or lost, and it is the part
+      drafting contracts for twenty five years prepared me for.</span></div></li>
+      <li><span class="k">Two</span><div><b>Product and system architecture</b><span>Deciding what
+      the pieces are and how they relate, before any of them exist. Getting this wrong is expensive
+      later and invisible early.</span></div></li>
+      <li><span class="k">Three</span><div><b>Database design oversight</b><span>Schema, relations
+      and constraints, reviewed against what the business actually needs to be true. A model will
+      happily give you a schema that works and will not hold the rules you care about.</span></div></li>
+      <li><span class="k">Four</span><div><b>Application workflows</b><span>Enrolment, activation,
+      renewal, billing, tiers and administration on the membership platform. Collection, analysis
+      and publication on the analytics one. The sequence a real user or a real job goes
+      through.</span></div></li>
+      <li><span class="k">Five</span><div><b>Integration oversight</b><span>Payment processing,
+      electronic signatures, authentication and database services, specified as requirements and
+      then checked against what was actually wired up.</span></div></li>
+      <li><span class="k">Six</span><div><b>Testing and regression analysis</b><span>Iterative
+      testing, debugging and checking that the fix for one thing did not quietly break another.
+      Generated code is particularly good at this failure mode.</span></div></li>
+      <li><span class="k">Seven</span><div><b>Quality assurance and remediation</b><span>Finding the
+      error, finding the instruction that caused it, and correcting both. The second half is what
+      stops it recurring.</span></div></li>
+      <li><span class="k">Eight</span><div><b>Deployment and infrastructure</b><span>Cloud
+      deployment, DNS configuration, SSL certification and getting a publicly reachable site to stay
+      reachable.</span></div></li>
+      <li><span class="k">Nine</span><div><b>Version control and release</b><span>Repositories,
+      release candidates and production readiness assessments, so that what is live is a known
+      thing rather than whatever was last pushed.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">The part most people skip</p>
+        <h2 class="h2">Writing instructions for the machine</h2>
+        <p>A large part of directing an AI assisted build is not reviewing output at all. It is
+        writing the instruction well enough that the output is worth reviewing.</p>
+        <p>Across the three platforms that meant structured instructions for implementation, for
+        code review, for error correction and for architectural change. Each is a different kind of
+        document. An implementation instruction has to be unambiguous about scope. A review
+        instruction has to say what counts as a problem, or you get a list of stylistic preferences.
+        An error correction instruction has to carry enough context that the fix does not introduce
+        a new assumption.</p>
+        <p>When a build went wrong, the cause was almost always an instruction of mine that was
+        less precise than I thought it was. Learning to see that in my own writing, before the cost
+        landed, is the most directly transferable thing I took out of the work.</p>
+      </div>
+      <div>
+        <div class="notice">
+          <p>The failure is rarely that the model could not do it. The failure is that it did
+          exactly what was asked, and what was asked was not quite what was meant.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">Where it is fast and where it is not</p>
+    <h2 class="h2">What I learned building three of these</h2>
+    <div class="cards cards-2">
+      <article class="card"><h3>Fast: the first eighty per cent</h3>
+      <p>Scaffolding, routine logic, boilerplate, the ordinary shape of a working application.
+      Genuinely transformative, and not controversial any more.</p></article>
+      <article class="card"><h3>Slow: the rules that matter</h3>
+      <p>The business logic a company would actually be harmed by getting wrong. Billing edge cases,
+      tier transitions, access control boundaries. These need somebody who knows the domain to state
+      the rule precisely, every time.</p></article>
+      <article class="card"><h3>Dangerous: plausible completeness</h3>
+      <p>The output that looks finished, passes a casual read, and is missing a case nobody thought
+      to name. This is the failure mode that needs an adversarial reader, and it is exactly the
+      reading I was trained to do.</p></article>
+      <article class="card"><h3>Underrated: the specification</h3>
+      <p>Time spent making the requirement unambiguous pays back more than any amount of reviewing
+      afterwards. Almost nobody spends enough of it.</p></article>
+    </div>
+  </div>
+</section>
 
 </main>
 <section class="sec-tight"><div class="wrap"><div class="more"><h2>Keep reading</h2><div class="more-grid"><a href="story.html"><b>Story</b><span>A printing table in Brooklyn, a courtroom, and then a laptop.</span></a><a href="law.html"><b>The law years</b><span>About twenty five years of practice, and what it actually trains you to do.</span></a><a href="ai-evaluation.html"><b>AI evaluation</b><span>Checking what a model produced, and being able to say exactly why it is wrong.</span></a><a href="built.html"><b>What I built</b><span>Three platforms, owned and specified by me, all of them live.</span></a></div></div></div></section>
