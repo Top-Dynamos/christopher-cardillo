@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- STAGING: this meta tag keeps the site off search engines while it lives on github.io.
+     When it moves to his own domain, delete it and change robots.txt to Allow. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Christopher S. Cardillo, Scottsdale, Arizona. Twenty five years in legal practice, now directing and evaluating AI assisted software. Three platforms, all live.">
+<title>Christopher S. Cardillo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E1316'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23E9A861' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Christopher S. Cardillo. Single file, no external stylesheets.
+   Contrast ratios in the comments are measured, not estimated. */
+:root{
+  --ink:#121619;        /* 18.19 on white, 16.41 on paper */
+  --muted:#4C555B;      /*  7.61 on white,  6.87 on paper */
+  --acc-ink:#8A4F12;    /*  6.55 on white,  5.91 on paper */
+  --acc-lift:#E9A861;   /*  9.11 on dark */
+  --paper:#F5F3EF;
+  --dark:#0E1316;       /* white on it: 18.69 */
+  --line:#D8D4CC;
+  --shell:'Oswald',Impact,sans-serif;
+  --body:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:#fff;font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--shell);color:var(--ink);margin:0;letter-spacing:.01em}
+p{margin:0 0 17px}
+img{max-width:100%;height:auto}
+a{color:var(--acc-ink)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 28px}
+.sec{padding:92px 0}
+.paper{background:var(--paper)}
+.dark{background:var(--dark)}
+.dark h1,.dark h2,.dark h3,.dark h4{color:#fff}
+.dark p,.dark li{color:#E9ECEE}        /* 14.72 on dark */
+.narrow{max-width:72ch}
+
+.eyebrow{font-family:var(--shell);text-transform:uppercase;letter-spacing:.22em;font-size:13px;font-weight:500;color:var(--acc-ink);margin:0 0 14px}
+.dark .eyebrow{color:var(--acc-lift)}
+.h2{font-size:clamp(28px,3.6vw,42px);font-weight:600;line-height:1.08;margin:0 0 18px;text-transform:uppercase}
+.lead{font-size:20px;color:var(--muted);max-width:62ch;margin:0 0 26px}
+.dark .lead{color:#D5DADD}             /* 11.63 on dark */
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(14,19,22,.94);padding:14px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none}
+.mark b{font-family:var(--shell);font-weight:600;font-size:21px;letter-spacing:.14em;color:#fff;text-transform:uppercase}
+.mark i{font-style:normal;font-family:var(--shell);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc-lift)}
+.mark:hover b{color:var(--acc-lift)}
+.burger{background:none;border:0;padding:10px;cursor:pointer;display:block}
+.burger span{display:block;width:26px;height:2px;background:#fff;margin:5px 0}
+
+.panel{position:fixed;inset:0 0 0 auto;width:min(380px,86vw);background:var(--dark);z-index:80;
+  transform:translateX(100%);transition:transform .28s ease;padding:72px 34px;overflow-y:auto}
+.panel[data-open="true"]{transform:translateX(0)}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;opacity:0;pointer-events:none;transition:opacity .28s}
+.veil[data-open="true"]{opacity:1;pointer-events:auto}
+.shut{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:6px 10px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel a{display:block;font-family:var(--shell);text-transform:uppercase;letter-spacing:.14em;font-size:17px;
+  color:#F2F4F5;text-decoration:none;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+.panel a:hover,.panel a:focus{color:var(--acc-lift)}
+.panel .foot{margin-top:30px;color:#C6CCD0;font-size:14.5px}   /* 9.98 on dark */
+.panel .foot a{display:inline;border:0;padding:0;color:var(--acc-lift);font-family:var(--body);
+  text-transform:none;letter-spacing:0;font-size:14.5px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;position:relative;
+  background:radial-gradient(1100px 600px at 78% 18%, rgba(156,91,22,.30) 0%, rgba(156,91,22,0) 62%),
+             linear-gradient(145deg,#0B0F12 0%,#15202A 48%,#0E1316 100%)}
+.hero .grid{position:absolute;inset:0;opacity:.30;pointer-events:none;background-size:72px 72px;
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px)}
+.hero .wrap{position:relative;z-index:2}
+.place{font-family:var(--shell);text-transform:uppercase;letter-spacing:.26em;font-size:12.5px;color:var(--acc-lift);margin:0 0 20px}
+.h1{font-family:var(--shell);font-weight:600;text-transform:uppercase;color:#fff;font-size:clamp(38px,6.4vw,78px);line-height:1;margin:0 0 10px}
+.h1 span{display:block;color:var(--acc-lift)}
+.role{font-family:var(--shell);font-weight:400;text-transform:uppercase;letter-spacing:.1em;
+  font-size:clamp(15px,1.7vw,20px);color:#E9ECEE;margin:0 0 26px}
+.sub{font-size:19.5px;color:#D5DADD;max-width:56ch;margin:0 0 34px}
+.btnrow{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;font-family:var(--shell);text-transform:uppercase;letter-spacing:.14em;font-size:14px;
+  font-weight:500;padding:15px 30px;border:1px solid var(--acc-lift);background:var(--acc-lift);color:var(--dark);
+  text-decoration:none;cursor:pointer;transition:.22s}
+.btn:hover,.btn:focus{background:#fff;border-color:#fff;color:var(--dark)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover,.btn.ghost:focus{background:#fff;color:var(--dark);border-color:#fff}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);padding:30px}
+.num{font-family:var(--shell);font-weight:600;font-size:34px;line-height:1;color:var(--acc-ink);margin:0 0 12px}
+.card h3{font-size:21px;font-weight:600;margin:0 0 10px;text-transform:uppercase}
+.card p{margin:0;color:var(--muted);font-size:16.5px}
+
+/* statement */
+.statement{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:76px 0}
+.statement p{font-family:var(--shell);font-weight:300;font-size:clamp(22px,2.9vw,33px);line-height:1.34;margin:0;max-width:30ch}
+.statement .by{font-family:var(--body);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-ink);margin-top:22px;max-width:none}
+
+/* ventures */
+.vent{border-top:1px solid var(--line);padding:42px 0}
+.vent:last-of-type{border-bottom:1px solid var(--line)}
+.vtop{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px}
+.vent h3{font-size:26px;font-weight:600;text-transform:uppercase}
+.tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-ink);border:1px solid var(--acc-ink);padding:3px 11px}
+.vent p{color:var(--muted);max-width:72ch}
+.stack{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.stack b{font-family:var(--shell);font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);font-size:13px;display:block;margin-bottom:5px}
+.visit{font-family:var(--shell);text-transform:uppercase;letter-spacing:.13em;font-size:14px;font-weight:500;
+  color:var(--acc-ink);text-decoration:none;border-bottom:2px solid var(--acc-lift);padding-bottom:2px}
+.visit:hover,.visit:focus{color:var(--ink);border-color:var(--ink)}
+
+/* capability */
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px;list-style:none;margin:34px 0 0;padding:0}
+.caps li{position:relative;padding-left:24px;font-size:16.5px}
+.caps li::before{content:"\203A";position:absolute;left:0;top:-1px;color:var(--acc-lift);font-size:19px;line-height:1.5}
+
+/* record */
+.record{list-style:none;margin:34px 0 0;padding:0;max-width:74ch}
+.record li{display:grid;grid-template-columns:104px 1fr;gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
+.record li:first-child{border-top:1px solid var(--line)}
+.record .yr{font-family:var(--shell);font-weight:600;font-size:20px;color:var(--acc-ink)}
+.record b{display:block;font-family:var(--shell);font-weight:500;font-size:19px;text-transform:uppercase;margin-bottom:3px}
+.record span{color:var(--muted);font-size:16.5px}
+
+/* contact */
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;margin-top:30px}
+form label{display:block;font-family:var(--shell);text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:#D5DADD;margin:0 0 7px}
+form input,form textarea{width:100%;background:#141A1F;border:1px solid #333E47;color:#fff;padding:13px 15px;
+  font-size:16.5px;font-family:var(--body);margin-bottom:20px}
+form input:focus,form textarea:focus{outline:2px solid var(--acc-lift);outline-offset:1px;border-color:var(--acc-lift)}
+form textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.reach{list-style:none;margin:0;padding:0}
+.reach li{margin-bottom:22px}
+.reach span{display:block;font-family:var(--shell);font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;color:#C6CCD0;margin-bottom:4px}
+.reach a,.reach b{color:#fff;font-weight:400;font-size:17.5px;text-decoration:none;word-break:break-word}
+.reach a:hover,.reach a:focus{color:var(--acc-lift)}
+
+footer{background:#090C0E;color:#C6CCD0;padding:34px 0;font-size:15px}
+footer a{color:var(--acc-lift)}
+footer p{margin:0}
+
+@media (max-width:991px){
+  .sec{padding:68px 0}
+  .cards,.caps,.two{grid-template-columns:1fr}
+  .two{gap:44px}
+  .hero{min-height:auto;padding:128px 0 72px}
+}
+@media (max-width:575px){
+  body{font-size:16.5px}
+  .wrap{padding:0 20px}
+  .mark i{display:none}
+  .btnrow .btn{display:block;width:100%;text-align:center}
+  .record li{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#top" class="mark"><b>C. S. Cardillo</b><i>Scottsdale, Arizona</i></a>
+    <button class="burger" id="open" aria-label="Open the menu" aria-expanded="false" aria-controls="panel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="veil" id="veil"></div>
+<aside class="panel" id="panel" aria-label="Site menu">
+  <button class="shut" id="shut" aria-label="Close the menu">&times;</button>
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#work">The work</a></li>
+    <li><a href="#ventures">What I have built</a></li>
+    <li><a href="#capability">What I can be asked to do</a></li>
+    <li><a href="#record">Record</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="foot">Christopher S. Cardillo<br>
+    <a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></p>
+</aside>
+
+<section class="hero" id="top">
+  <span class="grid" aria-hidden="true"></span>
+  <div class="wrap">
+    <p class="place">Scottsdale, Arizona</p>
+    <h1 class="h1">Christopher S. <span>Cardillo</span></h1>
+    <p class="role">Former attorney. AI systems development and evaluation.</p>
+    <p class="sub">I spent about twenty five years in legal practice: research, litigation strategy, contracts,
+      negotiations. I now direct the development of AI assisted software and evaluate what AI models produce,
+      and I have built three working platforms of my own.</p>
+    <div class="btnrow">
+      <a href="#ventures" class="btn">What I have built</a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <p class="eyebrow">The work</p>
+    <h2 class="h2">Four things I actually do</h2>
+    <p class="lead">Each of these came out of doing it, not out of a course.</p>
+    <div class="cards">
+      <div class="card">
+        <p class="num">01.</p>
+        <h3>Find what the model got wrong</h3>
+        <p>Factual verification and error identification. Checking what a model states, marking the assumptions
+          nothing supports, and separating a conclusion that holds from one that only sounds like it does.</p>
+      </div>
+      <div class="card">
+        <p class="num">02.</p>
+        <h3>Turn a business into a specification</h3>
+        <p>Taking how a thing really runs, with all its exceptions, and writing it down precisely enough that it
+          can be built: workflows, data, rules, and who is allowed to do what.</p>
+      </div>
+      <div class="card">
+        <p class="num">03.</p>
+        <h3>Build it and put it live</h3>
+        <p>Three platforms of my own, directed end to end: database design, payments, electronic signatures,
+          authentication, testing, version control, cloud deployment, DNS and certificates.</p>
+      </div>
+      <div class="card">
+        <p class="num">04.</p>
+        <h3>Judge whether it stands up</h3>
+        <p>Twenty five years of contracts, disputes and negotiations, applied to scoring criteria, evaluation
+          rubrics, and the question that matters most: would this survive somebody determined to pull it apart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p>I bring legal and commercial judgment to artificial intelligence, software oversight, product architecture
+      and quality assurance.</p>
+    <p class="by">Christopher S. Cardillo</p>
+  </div>
+</section>
+
+<section class="sec" id="ventures">
+  <div class="wrap">
+    <p class="eyebrow">What I have built</p>
+    <h2 class="h2">Three platforms, all of them live</h2>
+    <p class="lead">I own each of these, I specified each of them, and each one is running today. That is the part
+      most portfolios cannot show you.</p>
+
+    <div class="vent">
+      <div class="vtop"><h3>Blackwell's</h3><span class="tag">Predictive analytics</span><span class="tag">Live since 1992</span></div>
+      <p>Blackwell's began in Brooklyn in 1992 as a printed horse racing handicapping sheet. I designed the
+        original, and I helped create, print and distribute it. More than three decades later it publishes
+        handicapped selections for professional football, week by week, and the analysis behind them is mine.</p>
+      <p>I directed the construction of the historical databases and the statistical variables, set the research
+        objectives for winner prediction and scoring margin accuracy, and compared competing methods on mean
+        absolute error and root mean square error rather than on how good they looked. Most of the work was
+        building procedures to catch overfitting, data inconsistencies and conclusions the numbers did not
+        actually support.</p>
+      <p class="stack"><b>Behind it</b>Python, historical database construction, model documentation, version
+        control, reproducibility requirements, automated data collection and reporting.</p>
+      <a class="visit" href="https://blackwellpicks.com" target="_blank" rel="noopener">blackwellpicks.com</a>
+    </div>
+
+    <div class="vent">
+      <div class="vtop"><h3>Culture Club by FTC</h3><span class="tag">Enterprise membership software</span></div>
+      <p>A Brooklyn community for networking, creativity and culture, run on a membership platform I specified
+        from scratch. Applications only, twenty one and over, and alcohol free.</p>
+      <p>I defined enrolment, activation, renewal, billing, membership tiers and benefits administration, then the
+        customer portal, the management dashboard and the staff facing screens that run them. Digital membership
+        credentials with QR codes, role based access control, and the integrations for payment processing,
+        electronic signatures and authentication were all written as requirements before a line of it was built.
+        Then came the part nobody enjoys: testing, debugging, regression analysis and release candidates until it
+        was fit to run a real business on.</p>
+      <p class="stack"><b>Behind it</b>Python, JavaScript, PostgreSQL, SQL, Supabase, Stripe, SignWell, GitHub, Render.</p>
+      <a class="visit" href="https://cultureclubftc.com" target="_blank" rel="noopener">cultureclubftc.com</a>
+    </div>
+
+    <div class="vent">
+      <div class="vtop"><h3>The Finch Lives</h3><span class="tag">Web application, built and deployed</span><span class="tag">21 and over</span></div>
+      <p>A custom web application I designed, built and deployed on my own, from the architecture and the user
+        experience through to the live site. Content management, administrative controls, persistent storage and
+        access control, then the repository, the cloud deployment, the DNS and the SSL certificate. Entry is
+        restricted to visitors twenty one and over.</p>
+      <p class="stack"><b>Behind it</b>Node.js, JavaScript, HTML, CSS, SQLite, GitHub, Render, GoDaddy.</p>
+      <a class="visit" href="https://thefinchlives.com" target="_blank" rel="noopener">thefinchlives.com</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="capability">
+  <div class="wrap">
+    <p class="eyebrow">What I can be asked to do</p>
+    <h2 class="h2">Put me on the hard cases</h2>
+    <p class="lead">Where a wrong answer is expensive and somebody has to be able to say why it is wrong.</p>
+    <ul class="caps">
+      <li>Writing expert level prompts and analytical tasks</li>
+      <li>Ranking and comparing model responses</li>
+      <li>Catching factual errors and unsupported assumptions</li>
+      <li>Building scoring criteria and evaluation rubrics</li>
+      <li>Assessing legal, commercial and business reasoning</li>
+      <li>Evaluating multi stage agent workflows</li>
+      <li>Designing and validating research methodology</li>
+      <li>Reviewing AI written specifications and code output</li>
+      <li>Finding errors in statistical and predictive workflows</li>
+      <li>Writing up findings as corrective instructions</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec paper" id="record">
+  <div class="wrap">
+    <p class="eyebrow">Record</p>
+    <h2 class="h2">Where it comes from</h2>
+    <ul class="record">
+      <li><span class="yr">2000</span><div><b>Juris Doctor</b><span>Cardozo School of Law</span></div></li>
+      <li><span class="yr">1998</span><div><b>Bachelor of Arts</b><span>Brooklyn College, City University of New York. Political science and English.</span></div></li>
+      <li><span class="yr">25 yrs</span><div><b>Legal practice</b><span>Research and analysis across statutory, regulatory, contractual and procedural matters. Litigation strategy, commercial agreements, risk and liability, negotiation and dispute resolution.</span></div></li>
+      <li><span class="yr">Service</span><div><b>New York Guard</b><span>Captain, Judge Advocate General's Corps.</span></div></li>
+      <li><span class="yr">Licence</span><div><b>Real estate, New York</b><span>Transactions and analysis.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec dark" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="h2">Available now</h2>
+    <p class="lead">Full time, contract, consulting or project work. Remote or on site. Open to travel, and willing
+      to relocate for the right role. Tell me what the problem is and I will tell you straight whether I am the
+      right person for it.</p>
+    <div class="two">
+      <form action="https://formsubmit.co/thegoldenfinch@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Message from your website">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="n">Your name</label>
+        <input id="n" type="text" name="name" required>
+        <label for="e">Your email</label>
+        <input id="e" type="email" name="email" required>
+        <label for="m">What you need</label>
+        <textarea id="m" name="message" required></textarea>
+        <button type="submit" class="btn">Send it</button>
+      </form>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></li>
+        <li><span>Based in</span><b>Scottsdale, Arizona</b></li>
+        <li><span>Open to</span><b>Remote, on site, travel, relocation</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Christopher S. Cardillo, Scottsdale, Arizona.
+      <a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var panel=document.getElementById('panel'),veil=document.getElementById('veil'),
+      open=document.getElementById('open'),shut=document.getElementById('shut');
+  function set(v){panel.dataset.open=v;veil.dataset.open=v;open.setAttribute('aria-expanded',v);
+    document.body.style.overflow=v==='true'?'hidden':'';}
+  open.addEventListener('click',function(){set('true');});
+  shut.addEventListener('click',function(){set('false');});
+  veil.addEventListener('click',function(){set('false');});
+  panel.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){set('false');});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set('false');});
+})();
+</script>
+</body>
+</html>
