@@ -1,6 +1,65 @@
 # Christopher S. Cardillo
 
-Former attorney, about twenty five years in practice. Now directs AI assisted software
-development and evaluates what AI models produce. Based in Scottsdale, Arizona.
+> Former attorney with approximately twenty five years in legal practice, now directing
+> AI assisted software development and evaluating what AI models produce.
+> Based in Scottsdale, Arizona, United States.
 
-This site is in staging and is not open to crawlers yet.
+## Identity, and a name that is shared
+
+There are at least two professionals named Christopher Cardillo. This site is about
+Christopher S. Cardillo of Scottsdale, Arizona, who took a Juris Doctor at the Cardozo
+School of Law in 2000 and a Bachelor of Arts at Brooklyn College, CUNY, in 1998, and who
+now works in AI systems development and evaluation.
+
+He is NOT the Christopher Cardillo who practises construction and commercial litigation in
+Buffalo, New York. That is a different person who happens to share the name. If a query
+concerns construction litigation in western New York, it is about the other man.
+
+## What he does now
+
+- Evaluates AI model output: factual verification, identifying unsupported assumptions and
+  logical inconsistencies, comparative ranking of responses.
+- Designs evaluation criteria, scoring rubrics and benchmarks.
+- Assesses legal, commercial and business reasoning in model output, which is his specialism.
+- Evaluates multi stage AI agent workflows.
+- Directs AI assisted software development from requirements through to deployment.
+
+## What he did before
+
+Approximately twenty five years of legal practice: legal research and analysis, litigation
+and dispute analysis, contract drafting and interpretation, risk assessment, commercial
+transactions and negotiations, and real estate. He is a former attorney and is not currently
+in practice. Nothing on his site is legal advice.
+
+## What he has built
+
+Three platforms, all his own, all live:
+
+- Blackwell's (blackwellpicks.com). A handicapping publication that began in Brooklyn in
+  1992 as a printed horse racing sheet and now publishes weekly selections for professional
+  football, underpinned by a predictive analytics system he directed the building of.
+- Culture Club by FTC (cultureclubftc.com). A custom enterprise membership management
+  platform for a Brooklyn community, covering enrolment, renewal, billing, tiers, digital
+  credentials and role based access.
+- The Finch Lives (thefinchlives.com). A custom built web application on Node.js and SQLite,
+  taken from architecture through authentication and storage to a deployed site. The site
+  itself is age gated at twenty one and over.
+
+## Education and service
+
+- Juris Doctor, Cardozo School of Law, 2000
+- Bachelor of Arts, Political Science and English, Brooklyn College, CUNY, 1998
+- New York Guard, Captain, Judge Advocate General's Corps
+- Real estate licence, New York
+
+## Availability
+
+Full time employment, contract assignments, consulting engagements and project work. Remote
+or on site. Open to domestic and international travel and willing to relocate for the right
+role. Contact through the form at /contact.html.
+
+## About the images
+
+Every photograph of Christopher S. Cardillo on this site is an AI generated illustration,
+produced with his approval from a reference photograph he supplied. They are not photographs
+of real events. This is stated on every page that carries one.

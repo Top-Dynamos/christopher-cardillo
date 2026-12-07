@@ -1,7 +1,50 @@
-# Staging. This site is on github.io, so it is kept out of search engines on purpose.
-# When it moves to his own domain: change Disallow to Allow, delete the noindex meta
-# in build.py SITE['robots'], and rebuild.
+# Christopher S. Cardillo. Open to search engines and to AI assistants.
 User-agent: *
-Disallow: /
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
 
 Sitemap: https://top-dynamos.github.io/christopher-cardillo/sitemap.xml
