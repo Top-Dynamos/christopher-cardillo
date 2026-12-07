@@ -1,5 +1,7 @@
-# STAGING. This site is on github.io, so it is kept out of search engines on purpose.
-# When it moves to his own domain: change Disallow to Allow and delete the
-# <meta name="robots" content="noindex, nofollow"> line in index.html and 404.html.
+# Staging. This site is on github.io, so it is kept out of search engines on purpose.
+# When it moves to his own domain: change Disallow to Allow, delete the noindex meta
+# in build.py SITE['robots'], and rebuild.
 User-agent: *
 Disallow: /
+
+Sitemap: https://top-dynamos.github.io/christopher-cardillo/sitemap.xml
