@@ -267,3 +267,142 @@ figure{margin:0}
   .btns .btn{display:block;width:100%;text-align:center}
 }
 @media print{.mast,.more,.btns,.form{display:none}body{font-size:12pt;color:#000}}
+
+/* =====================================================================
+   Second pass, 8 Dec 2026. Identity extended: the marked up document.
+   Everything here is drawn from how he actually works. He reads an
+   argument for the joint that will not hold, marks the claims, and
+   separates what is supported from what is merely asserted. So the
+   visual language is annotation: the margin note, the correction mark,
+   the layer you switch on to see the structure underneath the prose.
+   No neon, no glow for its own sake. Depth comes from paper and light.
+   ===================================================================== */
+
+:root{
+  /* elevation, warm shadows so they sit on parchment rather than on grey */
+  --e1:0 1px 2px rgba(17,24,32,.05), 0 2px 8px rgba(17,24,32,.04);
+  --e2:0 2px 4px rgba(17,24,32,.06), 0 8px 24px rgba(17,24,32,.07);
+  --e3:0 4px 8px rgba(17,24,32,.07), 0 18px 48px rgba(17,24,32,.10);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --acc-wash:rgba(179,66,26,.08);
+  --acc-edge:rgba(179,66,26,.26);
+}
+
+/* ---------- fluid type, one scale for the whole site ---------- */
+.h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.018em}
+.h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.012em}
+.h3{font-size:clamp(20px,2.1vw,25px);line-height:1.2}
+
+/* ---------- the correction mark ----------
+   A hand drawn underline that arrives after the headline, the way a
+   red pen lands on the phrase that matters. Static for anyone who has
+   asked for less motion, because the mark is content, not decoration. */
+.mark{
+  background-image:linear-gradient(transparent 62%,rgba(179,66,26,.26) 62%,rgba(179,66,26,.26) 93%,transparent 93%);
+  background-repeat:no-repeat;background-position:0 0;background-size:0% 100%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  animation:markdraw .8s var(--ease) .5s forwards}
+@keyframes markdraw{to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.mark{background-size:100% 100%;animation:none}}
+
+/* ---------- bento ----------
+   Asymmetric on purpose. A grid of equal tiles is the thing the brief
+   called basic, and it is: it tells the reader nothing is more
+   important than anything else, which is never true. */
+.bento{display:grid;gap:18px;grid-template-columns:repeat(6,1fr);
+  grid-auto-flow:row dense;margin-top:44px}
+.bento>*{min-width:0;border-radius:4px}
+.b-wide{grid-column:span 4}
+.b-half{grid-column:span 3}
+.b-third{grid-column:span 2}
+.b-tall{grid-column:span 2;grid-row:span 2}
+@media (max-width:980px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .b-wide,.b-half,.b-third,.b-tall{grid-column:span 2;grid-row:auto}
+}
+.tile{background:#fff;border:1px solid var(--line);padding:30px;position:relative;
+  box-shadow:var(--e1);transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+a.tile,.tile--link{text-decoration:none;color:inherit;display:block}
+a.tile:hover,.tile--link:hover{box-shadow:var(--e3);transform:translateY(-3px)}
+.tile .kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acc-ink);font-weight:600;margin:0 0 12px}
+.tile h3{margin:0 0 10px}
+.tile p{color:var(--muted);font-size:16.5px;margin:0}
+.tile--ink{background:var(--dark);border-color:transparent;color:var(--on-dark);
+  background-image:radial-gradient(120% 90% at 12% 0%,rgba(179,66,26,.17) 0%,transparent 62%)}
+.tile--ink h3,.tile--ink h2{color:#fff}
+.tile--ink p{color:var(--on-dark-mute)}
+.tile--ink .kicker{color:var(--acc-lift)}
+.tile--paper{background:var(--paper);border-color:#E2DCD0}
+.tile--fig{padding:0;overflow:hidden;border:1px solid var(--line)}
+.tile--fig img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s var(--ease)}
+a.tile--fig:hover img{transform:scale(1.03)}
+.tile .big{font-family:var(--serif);font-size:clamp(38px,4.4vw,56px);line-height:1;
+  color:var(--ink);margin:0 0 6px;font-weight:600}
+.tile--ink .big{color:var(--acc-lift)}
+
+/* ---------- the annotation widget ----------
+   Three layers over one piece of model output. This is the actual
+   sequence he works in: mark the load bearing claims, classify what
+   holds them up, then test whether the conclusion follows. */
+.anno{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;margin-top:38px;align-items:start}
+@media (max-width:900px){.anno{grid-template-columns:1fr}}
+.anno-doc{background:#fff;border:1px solid var(--line);box-shadow:var(--e2);
+  padding:34px 36px;font-family:var(--serif);font-size:18.5px;line-height:1.85;color:var(--ink)}
+.anno-doc p{margin:0 0 16px}
+.anno-doc p:last-child{margin:0}
+.anno-doc .src{font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 20px;font-weight:600}
+.anno-switch{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.anno-switch button{font:inherit;font-size:15px;font-weight:600;font-family:var(--sans);
+  background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:3px;
+  padding:11px 17px;cursor:pointer;transition:all .22s var(--ease)}
+.anno-switch button:hover{border-color:var(--acc-edge);box-shadow:var(--e1)}
+.anno-switch button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.anno-note{border-left:3px solid var(--acc);background:var(--paper);padding:18px 22px;
+  font-size:16.5px;color:var(--muted);margin:0 0 14px}
+.anno-note b{color:var(--ink);display:block;margin-bottom:5px;font-family:var(--sans);font-size:14px;
+  letter-spacing:.1em;text-transform:uppercase}
+.anno-note p{margin:0}
+.anno-legend{font-size:15.5px;color:var(--muted);margin:16px 0 0}
+
+/* the three layers, each off until switched on */
+.anno-doc .c,.anno-doc .s,.anno-doc .k{transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.anno.l-claims .anno-doc .c{background:var(--acc-wash);box-shadow:inset 0 -2px 0 var(--acc-edge)}
+.anno.l-support .anno-doc .s-yes{background:rgba(28,107,71,.11);box-shadow:inset 0 -2px 0 rgba(28,107,71,.4)}
+.anno.l-support .anno-doc .s-no{background:rgba(179,66,26,.14);box-shadow:inset 0 -2px 0 var(--acc)}
+.anno.l-concl  .anno-doc .k{background:var(--acc-wash);box-shadow:inset 0 -2px 0 var(--acc);font-style:italic}
+
+/* ---------- microinteractions used site wide ---------- */
+.card{transition:box-shadow .3s var(--ease),transform .3s var(--ease),border-color .3s var(--ease)}
+.card:hover{box-shadow:var(--e2);transform:translateY(-2px)}
+.btn{transition:transform .18s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--e2)}
+.btn:active{transform:translateY(0)}
+.more-grid a{transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.more-grid a:hover{transform:translateY(-2px)}
+.fig img{transition:transform .6s var(--ease)}
+.rec li{transition:border-color .25s var(--ease)}
+
+/* content links draw their underline rather than carrying one */
+main p a:not(.btn),.anno-legend a{text-decoration:none;
+  background-image:linear-gradient(var(--acc),var(--acc));
+  background-size:0% 1.5px;background-repeat:no-repeat;background-position:0 100%;
+  box-shadow:inset 0 -1.5px 0 rgba(179,66,26,.15);
+  transition:background-size .34s var(--ease)}
+main p a:not(.btn):hover{background-size:100% 1.5px}
+
+/* ---------- depth on the dark bands, light rather than glow ---------- */
+.band{position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 85% 0%,rgba(240,154,107,.13) 0%,transparent 60%)}
+.band>*{position:relative}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(75% 60% at 8% 8%,rgba(179,66,26,.20) 0%,transparent 58%)}
+.hero>*{position:relative}
+
+/* ---------- a quieter rhythm between sections ---------- */
+.sec{padding:clamp(64px,8vw,104px) 0}
+.sec-tight{padding:clamp(44px,5vw,70px) 0}
