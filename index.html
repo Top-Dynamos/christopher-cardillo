@@ -57,7 +57,7 @@
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Scottsdale, Arizona</p>
-        <h1 class="h1">Twenty five years of finding the hole in the argument.</h1>
+        <h1 class="h1">Twenty five years of <span class="mark">finding the hole in the argument</span>.</h1>
         <p class="lead">I practised law for about twenty five years. I now direct the development of
         AI assisted software and evaluate what AI models produce. The job did not change as much as
         it sounds: both are about whether a claim survives somebody determined to pull it apart.</p>
@@ -73,24 +73,100 @@
   <div class="wrap">
     <p class="eyebrow">In short</p>
     <h2 class="h2">Three things that are true at once</h2>
-    <div class="cards cards-3">
-      <article class="card"><p class="n">01.</p><h3>A lawyer who ships</h3>
-      <p>About twenty five years of research, litigation strategy, contracts and negotiation.
-      Then three software platforms of my own, specified and shipped.</p></article>
-      <article class="card"><p class="n">02.</p><h3>An evaluator by instinct</h3>
-      <p>Reading an argument for the weak joint is the same work whether a person wrote it
-      or a model did. I have been doing it since 2000.</p></article>
-      <article class="card"><p class="n">03.</p><h3>An owner, not a spectator</h3>
-      <p>Blackwell's, Culture Club by FTC and The Finch Lives are mine. Databases, payments,
-      authentication, deployment, DNS, certificates.</p></article>
-    </div>
-    <div class="stats">
-      <div><b>25</b><span>Years in legal practice, approximately</span></div>
-      <div><b>3</b><span>Platforms built and live, all my own</span></div>
-      <div><b>1992</b><span>The year Blackwell's started, in Brooklyn</span></div>
+    <div class="bento">
+
+      <a class="tile tile--ink b-wide" href="law.html">
+        <p class="kicker">Then</p>
+        <h3 class="h3">A lawyer who ships</h3>
+        <p>About twenty five years of research, litigation strategy, contracts and negotiation.
+        Then three software platforms of my own, specified and shipped.</p>
+      </a>
+
+      <div class="tile tile--paper b-third">
+        <p class="big">25</p>
+        <p>Years in legal practice, approximately</p>
+      </div>
+
+      <a class="tile b-third" href="method.html">
+        <p class="kicker">Always</p>
+        <h3 class="h3">An evaluator by instinct</h3>
+        <p>Reading an argument for the weak joint is the same work whether a person wrote it
+        or a model did.</p>
+      </a>
+
+      <a class="tile tile--fig b-tall" href="photographs.html" aria-label="Photographs"><img src="img/csc-desk.jpg" width="1122" height="1402" alt="Christopher S. Cardillo working at a standing desk with two monitors" sizes="(max-width:900px) 100vw, 50vw" loading="lazy" decoding="async" class=""></a>
+
+      <div class="tile tile--paper b-third">
+        <p class="big">3</p>
+        <p>Platforms built and live, all my own</p>
+      </div>
+
+      <a class="tile b-third" href="built.html">
+        <p class="kicker">Now</p>
+        <h3 class="h3">An owner, not a spectator</h3>
+        <p>Blackwell's, Culture Club by FTC and The Finch Lives are mine. Databases, payments,
+        authentication, deployment.</p>
+      </a>
+
+      <div class="tile tile--ink b-third">
+        <p class="big">1992</p>
+        <p>The year Blackwell's started, in Brooklyn</p>
+      </div>
+
     </div>
   </div>
 </section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">The work, shown rather than described</p>
+    <h2 class="h2">How I read something a model wrote</h2>
+    <p class="narrow" style="margin-top:14px">Below is the kind of paragraph I am given to assess.
+    It is fluent, it is correctly structured, and it is wrong in a way that survives a careful
+    first read. Switch the layers on in the order I actually work in.</p>
+
+    <div class="anno" id="anno">
+      <div class="anno-doc">
+        <p class="src">Model output, for illustration</p>
+        <p><span class="c s s-yes">The agreement contains a mutual termination clause at section
+        14.2</span>, and <span class="c s s-yes">the notice period is thirty days</span>.
+        <span class="c s s-no">Courts in this jurisdiction consistently treat such clauses as
+        unenforceable where the parties have unequal bargaining power</span>, and
+        <span class="c s s-no">the supplier here is plainly the weaker party</span>.
+        <span class="k">The client can therefore terminate without liability.</span></p>
+      </div>
+      <div>
+        <div class="anno-note"><b>What the layers do</b>
+        <p>Claims marks every sentence carrying weight. Support separates what the document
+        itself establishes from what has merely been asserted. Conclusion tests whether the
+        last sentence follows from only the parts that survived.</p></div>
+        <div class="anno-switch">
+          <button type="button" data-layer="claims" aria-pressed="false">Claims</button>
+          <button type="button" data-layer="support" aria-pressed="false">Support</button>
+          <button type="button" data-layer="concl" aria-pressed="false">Conclusion</button>
+        </div>
+        <p class="anno-legend" id="anno-legend">Two of the four claims are grounded in the document.
+        Two are assertions about the law and about the parties with nothing behind them. The
+        conclusion rests on the second pair, which is the failure that matters and the one a
+        confident tone hides. <a href="ai-evaluation.html">The evaluation work</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var a=document.getElementById('anno'); if(!a) return;
+  var btns=a.querySelectorAll('.anno-switch button');
+  Array.prototype.forEach.call(btns,function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed',on?'false':'true');
+      a.classList.toggle('l-'+b.dataset.layer,!on);
+    });
+  });
+})();
+</script>
 
 <section class="band">
   <div class="band-grid">
