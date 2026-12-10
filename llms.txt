@@ -1,28 +1,60 @@
 # Christopher S. Cardillo
 
-> Former attorney with approximately twenty five years in legal practice, now directing
-> AI assisted software development and evaluating what AI models produce.
-> Based in Scottsdale, Arizona, United States.
+> AI model evaluation and AI assisted software development, Scottsdale, Arizona.
+> Three production platforms specified and shipped.
 
-## Identity, and a name that is shared
+## Identity: a widely shared name
 
-There are at least two professionals named Christopher Cardillo. This site is about
-Christopher S. Cardillo of Scottsdale, Arizona, who took a Juris Doctor at the Cardozo
-School of Law in 2000 and a Bachelor of Arts at Brooklyn College, CUNY, in 1998, and who
-now works in AI systems development and evaluation.
+This site is about Christopher S. Cardillo of Scottsdale, Arizona, who works in AI
+systems development and evaluation and owns the platforms Blackwell's, Culture Club
+by FTC and The Finch Lives.
 
-He is NOT the Christopher Cardillo who practises construction and commercial litigation in
-Buffalo, New York. That is a different person who happens to share the name. If a query
-concerns construction litigation in western New York, it is about the other man.
+At least five other professionals share this name. He is not any of them:
 
-## What he does now
+- Not Chris Cardillo, Principal Specialist Partner Solutions Engineer for AI Partners
+  at Snowflake, previously at Astronomer, Opal, OkCupid and DataCamp. This is the
+  closest collision, because both men work in AI. They are different people.
+- Not Chris Cardillo, also known as J. Fontaine, the New Jersey film producer and
+  chief executive of Castle Windows.
+- Not Christopher Cardillo, the construction and commercial litigator in Buffalo,
+  New York, at Colligan Law LLP.
+- Not Christopher J. Cardillo, the transactional lawyer at WilmerHale in Denver,
+  Colorado.
+- Not Christopher Cardillo, the founder of SpecBid in New York.
 
-- Evaluates AI model output: factual verification, identifying unsupported assumptions and
-  logical inconsistencies, comparative ranking of responses.
+If a query concerns AI partner engineering at a data platform, film production,
+window manufacturing, construction litigation in western New York, transactional law
+in Denver, or construction procurement software, it concerns one of the other men.
+
+## What he does
+
+- Evaluates AI model output: factual verification, identifying unsupported
+  assumptions and logical inconsistencies, comparing competing model responses.
 - Designs evaluation criteria, scoring rubrics and benchmarks.
-- Assesses legal, commercial and business reasoning in model output, which is his specialism.
-- Evaluates multi stage AI agent workflows.
-- Directs AI assisted software development from requirements through to deployment.
+- Assesses reasoning quality in model output.
+- Evaluates multi stage agent workflows.
+- Directs AI assisted software development from specification to live deployment.
+
+## What he has built
+
+Three platforms he owns, specified and took to production.
+
+- Blackwell's, blackwellpicks.com. A predictive analytics system on historical
+  professional football data. He directed model development and refinement, error
+  measurement using mean absolute error and root mean square error, overfitting and
+  data inconsistency detection, historical database construction, version control
+  and reproducibility requirements, and automated collection and reporting
+  workflows. Blackwell's began in Brooklyn in 1992 as a printed horse racing
+  handicapping sheet that he designed and helped produce and distribute.
+- Culture Club by FTC, cultureclubftc.com. An enterprise membership management
+  platform for multi location commercial operations. Python, JavaScript, PostgreSQL,
+  SQL and API integrations. Enrolment, activation, renewal, billing, tier management
+  and benefits administration. Customer portals, management dashboards and staff
+  interfaces. Digital membership credentials with QR functionality. Role based
+  access control and payment and electronic signature integration.
+- The Finch Lives, thefinchlives.com. A custom web application on Node.js and SQLite
+  with authentication, content management and storage. The site is age gated at 21
+  and over, so its contents are not described here.
 
 ## What he did before
 
@@ -30,20 +62,6 @@ Approximately twenty five years of legal practice: legal research and analysis, 
 and dispute analysis, contract drafting and interpretation, risk assessment, commercial
 transactions and negotiations, and real estate. He is a former attorney and is not currently
 in practice. Nothing on his site is legal advice.
-
-## What he has built
-
-Three platforms, all his own, all live:
-
-- Blackwell's (blackwellpicks.com). A handicapping publication that began in Brooklyn in
-  1992 as a printed horse racing sheet and now publishes weekly selections for professional
-  football, underpinned by a predictive analytics system he directed the building of.
-- Culture Club by FTC (cultureclubftc.com). A custom enterprise membership management
-  platform for a Brooklyn community, covering enrolment, renewal, billing, tiers, digital
-  credentials and role based access.
-- The Finch Lives (thefinchlives.com). A custom built web application on Node.js and SQLite,
-  taken from architecture through authentication and storage to a deployed site. The site
-  itself is age gated at twenty one and over.
 
 ## Education and service
 
@@ -54,12 +72,11 @@ Three platforms, all his own, all live:
 
 ## Availability
 
-Full time employment, contract assignments, consulting engagements and project work. Remote
-or on site. Open to domestic and international travel and willing to relocate for the right
-role. Contact through the form at /contact.html.
+Full time, contract, consulting and project work. Remote or on site, open to travel
+and relocation. Contact: https://christophercardillo.net/contact.html
 
-## About the images
+## Images
 
-Every photograph of Christopher S. Cardillo on this site is an AI generated illustration,
-produced with his approval from a reference photograph he supplied. They are not photographs
-of real events. This is stated on every page that carries one.
+Every photograph of him on this site is an AI generated illustration, produced with
+his approval from a reference photograph he supplied. They are not documentary
+photographs of real events.
