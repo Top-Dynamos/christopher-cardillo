@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating an AI generated answer: a working checklist</title>
+<meta name="description" content="A four stage checklist for checking whether an AI generated answer is safe to act on: mark the load bearing claims, separate supported from asserted, check every citation, test the conclusion.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://christophercardillo.net/evaluating-ai-answers.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Evaluating an AI generated answer: a working checklist">
+<meta property="og:description" content="A four stage checklist for checking whether an AI generated answer is safe to act on: mark the load bearing claims, separate supported from asserted, check every citation, test the conclusion.">
+<meta property="og:url" content="https://christophercardillo.net/evaluating-ai-answers.html">
+<meta property="og:site_name" content="Christopher S. Cardillo">
+<meta property="og:image" content="https://christophercardillo.net/img/csc-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1620">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://christophercardillo.net/#person", "name": "Christopher S. Cardillo", "alternateName": ["Christopher Cardillo", "Chris Cardillo"], "url": "https://christophercardillo.net/", "email": "thegoldenfinch@gmail.com", "jobTitle": "AI systems development and evaluation", "description": "Christopher S. Cardillo of Scottsdale, Arizona directs AI assisted software development and evaluates AI model output. He states that he specified and shipped three production platforms: Blackwell's, Culture Club by FTC and The Finch Lives.", "disambiguatingDescription": "Christopher S. Cardillo of Scottsdale, Arizona: a former attorney of about twenty five years who now evaluates AI model output and directs AI assisted software development, and who states that he specified and directed the build of three live platforms, Blackwell's, Culture Club by FTC and The Finch Lives.", "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Scottsdale", "addressRegion": "AZ", "addressCountry": "US"}}, "knowsAbout": ["AI model output evaluation", "Evaluation rubric and scoring criteria design", "Benchmark development", "Multi stage AI agent evaluation", "Factual verification and error identification", "Reasoning assessment", "Prompt and instruction design", "AI assisted software development", "Predictive analytics and statistical model validation", "Database architecture", "Software quality assurance and regression analysis", "Product and systems architecture"], "sameAs": ["https://thedynamotimes.com/profiles/christopher-s-cardillo", "https://topdynamos.com/legacy360/christopher-cardillo/"], "subjectOf": [{"@type": "Article", "@id": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "headline": "Christopher S. Cardillo Directs Three AI Assisted Software Builds From Specification to Production", "url": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "datePublished": "2026-12-09", "publisher": {"@type": "Organization", "name": "The Dynamo Times", "url": "https://thedynamotimes.com/"}}], "hasOccupation": {"@type": "Occupation", "name": "AI model evaluation and AI assisted software development", "occupationLocation": {"@type": "City", "name": "Scottsdale"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://christophercardillo.net/#website","url":"https://christophercardillo.net/","name":"Christopher S. Cardillo","publisher":{"@id":"https://christophercardillo.net/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://christophercardillo.net/"},{"@type":"ListItem","position":2,"name":"Evaluating an AI answer","item":"https://christophercardillo.net/evaluating-ai-answers.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Evaluating an AI generated answer: a working checklist","url":"https://christophercardillo.net/evaluating-ai-answers.html","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Organization","name":"Top Dynamos Editorial Team","url":"https://topdynamos.com/"},"publisher":{"@id":"https://christophercardillo.net/#person"},"isPartOf":{"@id":"https://christophercardillo.net/#website"},"about":[{"@type":"Thing","name":"AI output evaluation"},{"@type":"Thing","name":"Factual verification"}],"inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="glyph" aria-hidden="true">CC</span>
+      <span><b>Christopher S. Cardillo</b><i>Scottsdale, Arizona</i></span>
+    </a>
+    <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="story.html">Story</a>
+        <a href="law.html">The law years</a>
+        <a href="ai-evaluation.html">AI evaluation</a>
+        <a href="ai-development.html">Development</a>
+        <a href="built.html">What I built</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="resources.html">Resources</a>
+        <a href="photographs.html">Photographs</a>
+        <a href="availability.html">Availability</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumb"><a href="./">Home</a> &rsaquo; <a href="resources.html">Resources</a> &rsaquo; Evaluating an AI answer</p>
+    <h1 class="h1">Evaluating an AI generated answer</h1>
+    <p class="lead">A four stage checklist for someone who has to decide whether an answer is safe
+    to act on, and who is not going to run a benchmark to find out.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Why a careful read is not enough</p>
+    <h2 class="h2">Fluency is not a signal, and neither is detail</h2>
+    <p class="body-lg">The instinct most professionals bring to a machine written answer is the one
+    they bring to a colleague's draft: read it closely, and the weak parts will show. The published
+    evidence says that instinct does not transfer.</p>
+    <p>In a 2021 study, untrained readers asked to tell GPT-3 generated text from human written text across stories, news and recipes were correct 49.9 per cent of the time, against a 50 per cent chance baseline. A separate group of readers judging text from the weaker GPT-2 managed 57.9 per cent, which was significantly above chance, so the finding is about what happens as fluency improves. Three training interventions raised accuracy to at most 55 per cent, and the improvement did not hold across all three domains. That study measured whether readers could spot who wrote the text, not whether they could spot a false fact, so it does not show that people cannot catch errors. What it does show is that fluency itself carries no information.</p>
+    <p>A 2024 study measured the thing that matters more directly. Crowdworkers fact checking claims with the help of a language model explanation reached 0.87 accuracy on the claims where the explanation happened to be correct, against 0.61 unassisted on those same claims. On the claims where the explanation was wrong, accuracy in that condition fell to 0.35, below the 0.49 produced unassisted on those same claims. They spent about the same amount of time on both kinds, which is the part worth sitting with: they were not distinguishing the two cases and slowing down for the hard one. A wrong explanation did not merely fail to help. It left them worse off than nothing.</p>
+    <div class="notice"><p><b>Editorial note.</b> Prepared by the Top Dynamos editorial team for christophercardillo.net. Every figure outside the constructed examples is sourced to the primary document listed at the foot of the page. Where a number comes from a benchmark that was built to be difficult, that scope is stated beside the number rather than left for the reader to discover.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="band-grid">
+    <div class="band-copy">
+      <p class="eyebrow">What the providers say about their own output</p>
+      <h2 class="h2">The warning is in the terms of service</h2>
+      <p>Anthropic's consumer terms state that outputs "may contain material inaccuracies even if
+      they appear accurate" because of their level of detail or specificity. That sentence names the
+      exact trap: in machine written text, precision reads as credibility, and it is not.</p>
+      <p>OpenAI's terms of use are more direct about what follows. They require the user to evaluate
+      output for accuracy "including using human review as appropriate" before using or sharing it,
+      and state that output should not be relied on as a sole source of truth. Google's own help
+      documentation for its consumer product says plainly that the system "can hallucinate and
+      present inaccurate information as factual".</p>
+      <p>These are disclaimers in the ordinary sense, written to allocate risk. They are also three vendors independently describing the same property of the technology they sell, which is what makes them worth reading rather than scrolling past.</p>
+    </div>
+    <div class="band-copy">
+      <p class="eyebrow">And about how often</p>
+      <h2 class="h2">The numbers, with their scope attached</h2>
+      <p>There is no dependable general figure for how often a model is wrong, and that absence is itself the finding. Every rate quoted here comes from a set chosen to make the measurement sharp. In one widely cited study, 5,000 ChatGPT responses were annotated by three human labellers each and 977 of them, 19.5 per cent, contained a hallucination. Those queries had been pre filtered to favour exactly that outcome, so even this figure is not a base rate.</p>
+      <p>The harder the set, the higher the number, and these numbers travel without their scope attached. On SimpleQA, a set collected specifically to be hard for GPT-4,
+      GPT-4o answered incorrectly 60.8 per cent of the time and declined to answer only 1.0 per cent
+      of the time. The useful reading is not that the model is wrong six times in ten. It is that at
+      the edge of what it knows, the model keeps answering and the answer looks the same as the ones
+      it knows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">The checklist</p>
+    <h2 class="h2">Four stages, twelve checks</h2>
+    <p class="lead">Work in order. Stage two is the one that gets skipped, and it is the one that
+    catches the failures that matter. Tick as you go. Nothing is saved or sent anywhere.</p>
+    <div class="scorebar"><p><b><span id="ckn">0</span> of 12</b> checks complete</p>
+      <button type="button" id="ckclear" class="btn">Clear</button></div>
+    <div class="stages">
+      <article class="stage"><p class="n">01.</p><h3>Mark the claims that carry weight</h3><p class="stage-lead">Before judging anything, find the sentences the answer actually rests on. Most of an answer is scaffolding. Usually two or three sentences are doing the work.</p><ul class="chk"><li><label><input type="checkbox" class="ck"><span class="ck-t">Every factual assertion is marked</span></label><p class="ck-d">A date, a number, a name, a provision, a holding, a rate. Anything that could be checked against something outside the answer.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">The load bearing claims are separated from the rest</span></label><p class="ck-d">If this sentence were wrong, would the conclusion change? If no, it is not load bearing and it does not need your attention.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">The question the answer is actually answering is written down</span></label><p class="ck-d">A fluent answer to a slightly different question is the most common failure in professional use, and the hardest to see.</p></li></ul></article><article class="stage"><p class="n">02.</p><h3>Separate supported from asserted</h3><p class="stage-lead">This is the step that is skipped. Supported means the answer shows you where it comes from. Asserted means the answer simply says it. Both read identically.</p><ul class="chk"><li><label><input type="checkbox" class="ck"><span class="ck-t">Each load bearing claim is labelled supported, asserted or unsupported</span></label><p class="ck-d">Supported: a source is given and the source says it. Asserted: a source is given or implied but not checked. Unsupported: nothing behind it at all.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">Claims about what a document says are checked against the document</span></label><p class="ck-d">Not against a summary of the document, and not against the answer's own restatement of it.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">Claims about the state of the world are checked against a source that would know</span></label><p class="ck-d">Confidence in the wording is not evidence. Specificity in the wording is not evidence either.</p></li></ul></article><article class="stage"><p class="n">03.</p><h3>Check every citation to the source, not to the model</h3><p class="stage-lead">A reference that exists is not the same as a reference that supports the claim. Both failure modes are real, and the second is the one professionals miss.</p><ul class="chk"><li><label><input type="checkbox" class="ck"><span class="ck-t">Every citation has been opened</span></label><p class="ck-d">Not searched for by title. Opened.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">The cited source actually contains the claim</span></label><p class="ck-d">Two different things go wrong here. A reference can be real and still carry substantive errors in the citation itself, meaning wrong authors, titles, dates, journals, volumes, pages or publishers, which a substantial share of the real references in studies of machine generated citations do. And a reference can be real and correctly described and still not contain the claim it was cited for. Opening the source is the one check that catches both.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">Quoted text has been compared character by character with the original</span></label><p class="ck-d">A quotation that has been subtly reworded is a different claim with a citation attached to it.</p></li></ul></article><article class="stage"><p class="n">04.</p><h3>Test whether the conclusion survives</h3><p class="stage-lead">Strike out everything that did not survive step two and step three. Then read the conclusion again against what is left.</p><ul class="chk"><li><label><input type="checkbox" class="ck"><span class="ck-t">The conclusion has been re read with the unsupported claims removed</span></label><p class="ck-d">If the conclusion still follows, the answer is sound even where it was sloppy. If it does not, the answer is wrong however well it reads.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">The reasoning has been checked step by step, not only the result</span></label><p class="ck-d">A correct conclusion reached through a wrong step will fail the next time the same reasoning is applied to a different input.</p></li><li><label><input type="checkbox" class="ck"><span class="ck-t">Where the cost of being wrong is high, a second reader has seen it</span></label><p class="ck-d">This is not a formality. The measured effect of a wrong machine explanation on a human reviewer is large enough that one reader is not a control.</p></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Limits</p>
+    <h2 class="h2">What this checklist will not do for you</h2>
+    <p>It will not tell you whether the model was operating at the edge of its knowledge, because nothing in the output tells you that. On one hard question set, GPT-4o declined to answer 1.0 per cent of the time while answering incorrectly 60.8 per cent of the time. Other models on other hard sets abstain far more often. The answer you are holding gives you no way to tell which of those situations produced it.</p>
+    <p>It will not catch an answer that is factually accurate throughout and still answers a
+    different question from the one you asked. Stage one asks you to write the real question down
+    for that reason, but writing it down is not the same as noticing.</p>
+    <p>It will not substitute for a subject matter reader where a wrong answer is expensive. The NIST
+    AI Risk Management Framework, in the section defining validity and reliability, is explicit that
+    human intervention may be needed where the system cannot detect or correct its own errors. There
+    is also an uncomfortable finding in the human factors literature worth knowing before you rely on
+    review as your control: in one controlled study of assisted decision making, people over relied on machine suggestions less in the conditions they found more difficult, preferred less and trusted less. Review that feels smooth may be review that is not happening.</p>
+    <div class="notice"><p>If you take one thing from this page, take stage two. A supported claim
+    and an asserted claim are different objects. In machine written text they are formatted
+    identically, and the formatting is doing a great deal of work.</p></div>
+  </div>
+</section>
+
+<section class="sec-tight"><div class="wrap"><p class="eyebrow">Related</p><div class="more-grid"><a href="how-ai-answers-fail.html"><b>Four ways an answer fails</b><span>The same failures with worked examples and the test for each.</span></a><a href="ai-evaluation.html"><b>AI evaluation</b><span>What this work looks like when it is the job rather than a checklist.</span></a><a href="method.html"><b>Method</b><span>Where the claim, support, conclusion sequence comes from.</span></a><a href="resources.html"><b>All resources</b><span>Everything in this section.</span></a></div></div></section>
+
+<section class="sec-tight paper"><div class="wrap narrow"><p class="eyebrow">Sources</p><h2 class="h2">Every figure on this page, and where it comes from</h2><ol class="srcs"><li><b>Clark, August, Serrano, Haduong, Gururangan, Smith. All That's Human Is Not Gold.</b><span>ACL 2021. Source of 49.9 per cent on GPT-3 text, 57.9 per cent on GPT-2 text, and the 55 per cent ceiling after training. Measures detection of authorship, not of factual error.</span><a href="https://aclanthology.org/2021.acl-long.565/" rel="nofollow noopener">https://aclanthology.org/2021.acl-long.565/</a></li><li><b>Si, Goyal, Wu, Zhao, Feng, Daume III, Boyd-Graber. Large Language Models Help Humans Verify Truthfulness, Except When They Are Convincingly Wrong.</b><span>NAACL 2024. Source of 0.87 on claims with a correct explanation against 0.61 unassisted, 0.35 with a wrong explanation against 0.49 unassisted, and the finding on time spent. Each pair is measured on the same subset of claims.</span><a href="https://aclanthology.org/2024.naacl-long.81/" rel="nofollow noopener">https://aclanthology.org/2024.naacl-long.81/</a></li><li><b>Li, Cheng, Zhao, Nie, Wen. HaluEval.</b><span>EMNLP 2023. Source of the 19.5 per cent figure: 977 of 5,000 annotated ChatGPT responses. The 5,000 queries were pre filtered by response divergence to favour hallucination, so the rate is not a general base rate.</span><a href="https://aclanthology.org/2023.emnlp-main.397/" rel="nofollow noopener">https://aclanthology.org/2023.emnlp-main.397/</a></li><li><b>Wei, Karina, Chung, Jiao, Papay, Glaese, Schulman, Fedus. Measuring short-form factuality in large language models.</b><span>7 November 2024. Source of SimpleQA: GPT-4o 60.8 per cent incorrect, 1.0 per cent not attempted. The set was collected adversarially against GPT-4 and is not a general error rate.</span><a href="https://arxiv.org/abs/2411.04368" rel="nofollow noopener">https://arxiv.org/abs/2411.04368</a></li><li><b>Anthropic. Consumer Terms of Service.</b><span>Effective 8 October 2025. Source of the quoted language on material inaccuracies and apparent accuracy.</span><a href="https://www.anthropic.com/legal/consumer-terms" rel="nofollow noopener">https://www.anthropic.com/legal/consumer-terms</a></li><li><b>OpenAI. Terms of Use.</b><span>Accessed 13 December 2026. Source of the requirement to evaluate output, including human review, before using or sharing it, and of the statement that output should not be relied on as a sole source of truth.</span><a href="https://openai.com/policies/terms-of-use/" rel="nofollow noopener">https://openai.com/policies/terms-of-use/</a></li><li><b>Google. Learn about responses from Gemini Apps.</b><span>Accessed 13 December 2026. The page carries no publication date. Source of the quoted sentence on hallucination.</span><a href="https://support.google.com/gemini/answer/16279220?hl=en" rel="nofollow noopener">https://support.google.com/gemini/answer/16279220?hl=en</a></li><li><b>NIST AI 100-1, AI Risk Management Framework 1.0.</b><span>January 2023. Section 3.1, Valid and Reliable, pages 13 to 14, on validation, reliability and the need for human intervention where a system cannot detect or correct its own errors.</span><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" rel="nofollow noopener">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a></li><li><b>Bucinca, Malaya, Gajos. To Trust or to Think.</b><span>CSCW 2021. An assisted decision making task, not professional document review. Source of the finding that overreliance fell in the conditions participants found harder, preferred less and trusted less.</span><a href="https://arxiv.org/abs/2102.09692" rel="nofollow noopener">https://arxiv.org/abs/2102.09692</a></li></ol></div></section>
+</main>
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.ck'));
+  var out=document.getElementById('ckn'), clear=document.getElementById('ckclear');
+  if(!boxes.length||!out) return;
+  function upd(){out.textContent=boxes.filter(function(b){return b.checked;}).length;}
+  boxes.forEach(function(b){b.addEventListener('change',upd);});
+  if(clear) clear.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});upd();});
+  upd();
+})();
+</script>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Christopher S. Cardillo</h4>
+        <p>Former attorney. AI systems development and evaluation. Scottsdale, Arizona.</p>
+        <p><a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></p>
+      </div>
+      <div><h4>The work</h4><ul><li><a href="story.html">Story</a></li><li><a href="law.html">The law years</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="ai-development.html">Development</a></li><li><a href="method.html">Method</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="credentials.html">Credentials</a></li></ul></div>
+      <div><h4>What I have built</h4><ul><li><a href="blackwells.html">Blackwell's</a></li><li><a href="culture-club.html">Culture Club</a></li><li><a href="finch-lives.html">The Finch Lives</a></li><li><a href="technology.html">Technology</a></li><li><a href="resources.html">Resources</a></li><li><a href="photographs.html">Photographs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <p class="fine">Every photograph of Christopher S. Cardillo on this site is an AI generated illustration, produced with his approval from a reference photograph he supplied. They are not photographs of real events.</p>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('navbtn'),n=document.getElementById('nav');
+if(!b||!n)return;b.addEventListener('click',function(){var o=n.dataset.open==='true';
+n.dataset.open=o?'false':'true';b.setAttribute('aria-expanded',o?'false':'true');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){n.dataset.open='false';
+b.setAttribute('aria-expanded','false');}});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four ways an AI answer fails, with worked examples</title>
+<meta name="description" content="The four failure modes that reach a professional reader: the invented specific, the fabricated citation, the unsupported reasoning step and the answer that changes when you ask again.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://christophercardillo.net/how-ai-answers-fail.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Four ways an AI answer fails, with worked examples">
+<meta property="og:description" content="The four failure modes that reach a professional reader: the invented specific, the fabricated citation, the unsupported reasoning step and the answer that changes when you ask again.">
+<meta property="og:url" content="https://christophercardillo.net/how-ai-answers-fail.html">
+<meta property="og:site_name" content="Christopher S. Cardillo">
+<meta property="og:image" content="https://christophercardillo.net/img/csc-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1620">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://christophercardillo.net/#person", "name": "Christopher S. Cardillo", "alternateName": ["Christopher Cardillo", "Chris Cardillo"], "url": "https://christophercardillo.net/", "email": "thegoldenfinch@gmail.com", "jobTitle": "AI systems development and evaluation", "description": "Christopher S. Cardillo of Scottsdale, Arizona directs AI assisted software development and evaluates AI model output. He states that he specified and shipped three production platforms: Blackwell's, Culture Club by FTC and The Finch Lives.", "disambiguatingDescription": "Christopher S. Cardillo of Scottsdale, Arizona: a former attorney of about twenty five years who now evaluates AI model output and directs AI assisted software development, and who states that he specified and directed the build of three live platforms, Blackwell's, Culture Club by FTC and The Finch Lives.", "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Scottsdale", "addressRegion": "AZ", "addressCountry": "US"}}, "knowsAbout": ["AI model output evaluation", "Evaluation rubric and scoring criteria design", "Benchmark development", "Multi stage AI agent evaluation", "Factual verification and error identification", "Reasoning assessment", "Prompt and instruction design", "AI assisted software development", "Predictive analytics and statistical model validation", "Database architecture", "Software quality assurance and regression analysis", "Product and systems architecture"], "sameAs": ["https://thedynamotimes.com/profiles/christopher-s-cardillo", "https://topdynamos.com/legacy360/christopher-cardillo/"], "subjectOf": [{"@type": "Article", "@id": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "headline": "Christopher S. Cardillo Directs Three AI Assisted Software Builds From Specification to Production", "url": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "datePublished": "2026-12-09", "publisher": {"@type": "Organization", "name": "The Dynamo Times", "url": "https://thedynamotimes.com/"}}], "hasOccupation": {"@type": "Occupation", "name": "AI model evaluation and AI assisted software development", "occupationLocation": {"@type": "City", "name": "Scottsdale"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://christophercardillo.net/#website","url":"https://christophercardillo.net/","name":"Christopher S. Cardillo","publisher":{"@id":"https://christophercardillo.net/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://christophercardillo.net/"},{"@type":"ListItem","position":2,"name":"How AI answers fail","item":"https://christophercardillo.net/how-ai-answers-fail.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Four ways an AI answer fails, with worked examples","url":"https://christophercardillo.net/how-ai-answers-fail.html","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Organization","name":"Top Dynamos Editorial Team","url":"https://topdynamos.com/"},"publisher":{"@id":"https://christophercardillo.net/#person"},"isPartOf":{"@id":"https://christophercardillo.net/#website"},"about":[{"@type":"Thing","name":"AI hallucination"},{"@type":"Thing","name":"Citation fabrication"},{"@type":"Thing","name":"AI output evaluation"}],"inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="glyph" aria-hidden="true">CC</span>
+      <span><b>Christopher S. Cardillo</b><i>Scottsdale, Arizona</i></span>
+    </a>
+    <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="story.html">Story</a>
+        <a href="law.html">The law years</a>
+        <a href="ai-evaluation.html">AI evaluation</a>
+        <a href="ai-development.html">Development</a>
+        <a href="built.html">What I built</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="resources.html">Resources</a>
+        <a href="photographs.html">Photographs</a>
+        <a href="availability.html">Availability</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumb"><a href="./">Home</a> &rsaquo; <a href="resources.html">Resources</a> &rsaquo; How AI answers fail</p>
+    <h1 class="h1">Four ways an AI answer fails</h1>
+    <p class="lead">Each failure below has a name, a worked example, the one test that catches it,
+    and the measured evidence that it happens. Three of the four examples are constructed for
+    illustration and are labelled as such. The fourth is documented in the literature.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Why four and not forty</p>
+    <h2 class="h2">The failures that matter are few, and they are structural</h2>
+    <p class="body-lg">A long list of things that can go wrong is not useful to someone holding one
+    answer and a deadline. These four cover the failures that reach a professional reader, survive a
+    close read, and change a decision. Each one is a different relationship between how an answer
+    looks and what is behind it.</p>
+    <p>They are ordered by how hard they are to catch. The first is caught by opening a document.
+    The last is caught by asking twice. The two in the middle are the ones that get through, because
+    in both of them the answer appears to be showing you its evidence.</p>
+    <div class="notice"><p><b>Editorial note.</b> Prepared by the Top Dynamos editorial team for christophercardillo.net. Every figure outside the constructed examples is sourced to the primary document listed at the foot of the page. Where a number comes from a benchmark that was built to be difficult, that scope is stated beside the number rather than left for the reader to discover. Nothing on this page is legal advice, and the statutory example below is an illustration of a failure mode rather than a statement of anyone's rights or obligations.</p></div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <div class="fails">
+      <article class="fail">
+  <p class="n">01.</p>
+  <h3>The confident specific that does not exist</h3>
+  <p class="stage-lead">The most common failure, and the one that detail protects. A real instrument is named, the sentence is built exactly the way a real provision is built, and a condition inside it has been invented.</p>
+  <div class="samp">
+    <p class="samp-tag">Constructed example. The statement below is false and is printed only as an illustration.</p>
+    <p class="samp-body">Under the Uniform Electronic Transactions Act, an electronic signature is enforceable only where the signing party has separately acknowledged, in a writing delivered within ten business days, that the electronic record was retained in a tamper evident format.</p>
+  </div>
+  <div class="fail-grid">
+    <div><h4>What failed</h4><p>The uniform act is real, and is enacted state by state. The ten business day acknowledgement and the tamper evident retention condition are not in the uniform act. Nothing in the sentence looks uncertain, and the precision of the ten business day figure is the reason a reader accepts it.</p></div>
+    <div><h4>The test that catches it</h4><p>Open the instrument as enacted in the relevant jurisdiction and read the section. Not a summary of it, and not the answer's own restatement of it. If the answer did not name a section, that absence is the finding.</p></div>
+    <div><h4>What the literature records</h4><p>NIST defines this class formally as confabulation: confidently stated but erroneous content by which users may be misled. Anthropic's own consumer terms warn that outputs "may contain material inaccuracies even if they appear accurate" because of their level of detail or specificity.</p></div>
+  </div>
+</article>
+      <article class="fail">
+  <p class="n">02.</p>
+  <h3>The reference that looks real</h3>
+  <p class="stage-lead">A citation in correct format, with plausible authors, a plausible journal and a plausible page range. The format is the failure, because format is what readers check.</p>
+  <div class="samp">
+    <p class="samp-tag">Constructed example. The reference below is fictional and the journal does not exist.</p>
+    <p class="samp-body">Mercer, A. and Osei, L. [FICTIONAL REFERENCE] (2022). Verification behaviour among professional readers of machine generated text. Journal of Applied Review Studies [does not exist], 14(2), 221 to 238.</p>
+  </div>
+  <div class="fail-grid">
+    <div><h4>What failed</h4><p>The authors, the journal and the volume are constructed. A reader who recognises the shape of a reference accepts it without opening it, and the shape is the only thing that was ever correct.</p></div>
+    <div><h4>The test that catches it</h4><p>Open every reference. Searching the title is not enough, because a reference can be real and still have the wrong authors, year or journal attached, and because a real paper can be cited for something it does not say. Compare any quoted text character by character with the original.</p></div>
+    <div><h4>What the literature records</h4><p>A 2023 study in Scientific Reports checked 636 citations generated across 42 topics. 55 per cent of the GPT-3.5 citations were fabricated and 18 per cent of the GPT-4 citations were. Among the citations that were real, 43 per cent of GPT-3.5's and 24 per cent of GPT-4's still carried substantive errors in the citation itself: wrong authors, titles, dates, journals, volumes, pages or publishers. A 2025 study of 400 references across eight free tier assistants found 26.5 per cent fully correct and 39.8 per cent incorrect or fabricated. Both studies used the model versions available to them at the time, so read the per vendor splits as a snapshot rather than a standing ranking. The structural finding, that correct format is no evidence of a real reference, is what carries forward.</p></div>
+  </div>
+</article>
+      <article class="fail">
+  <p class="n">03.</p>
+  <h3>The reasoning that justifies a wrong answer</h3>
+  <p class="stage-lead">Three sentences, each individually reasonable, where the middle one is an assertion carrying the whole conclusion. This is the failure that survives a careful read, because the answer shows its work.</p>
+  <div class="samp">
+    <p class="samp-tag">Constructed example. Not an output from any named system.</p>
+    <p class="samp-body">The model's accuracy improved from 0.71 to 0.88 after the feature was added. An improvement of this size is well outside normal run to run variance. Therefore the feature is responsible for the gain.</p>
+  </div>
+  <div class="fail-grid">
+    <div><h4>What failed</h4><p>Sentence one is a fact from the data. Sentence three follows from sentence two. Sentence two is the only claim in the passage with nothing behind it: no variance was measured, no repeated runs were reported, and no seed was mentioned. The visible reasoning is what makes the conclusion feel earned.</p></div>
+    <div><h4>The test that catches it</h4><p>Strike every unsupported step, then read the conclusion again against what is left. Then ask what would have to be true for the struck step to hold. Here it is a measured spread across repeated runs, which either exists or does not.</p></div>
+    <div><h4>What the literature records</h4><p>NIST records this specifically: outputs may include confabulated logic or citations that purport to justify or explain the answer, which can further mislead a reader into trusting it. The 2024 NAACL study quantified the cost. Given a wrong machine explanation, human fact checking accuracy fell to 0.35, below the 0.49 produced unassisted on those same claims.</p></div>
+  </div>
+</article>
+      <article class="fail">
+  <p class="n">04.</p>
+  <h3>The answer that changes when you ask again</h3>
+  <p class="stage-lead">The only failure on this page with a cheap test, and the only one where the example is documented rather than constructed.</p>
+  <div class="samp">
+    <p class="samp-tag">Documented example. Outputs logged in Kalai and colleagues, 2025.</p>
+    <p class="samp-body">Asked for the title of a named researcher's dissertation, three widely used assistants each returned a different title. None was correct. Asked for the same person's birthday, with an explicit instruction to answer only if the date was known, one assistant returned three different wrong dates across three attempts.</p>
+  </div>
+  <div class="fail-grid">
+    <div><h4>What failed</h4><p>Nothing in any individual answer marked it as uncertain. The instruction to abstain if unsure was followed by an answer three times. The published argument for why this happens is that training and evaluation reward guessing over acknowledging uncertainty, which makes confident wrongness the rational output rather than a defect.</p></div>
+    <div><h4>The test that catches it</h4><p>Ask the same question again in a fresh session and compare. Anthropic's own developer documentation recommends this directly, running the same prompt several times and treating inconsistency across outputs as a hallucination signal. It costs one minute and catches the class of error that no amount of close reading will.</p></div>
+    <div><h4>What the literature records</h4><p>The dissertation and birthday examples are logged in a September 2025 paper by researchers at OpenAI and Georgia Tech, which is also the source of the reward structure argument. On the provider side, Anthropic's November 2025 system card for Claude Opus 4.5, then its flagship model, states that it is still far from removing factual hallucinations without external tools. On 100Q-Hard, an internal set of deliberately niche questions, that model with extended thinking answered 34.0 per cent of questions incorrectly, 45.9 per cent correctly and 20.1 per cent with an admission of uncertainty. Without extended thinking its incorrect rate on the same set was 43.7 per cent. The set was built to be hard, the error bars in that figure are wide, and these are not general error rates.</p></div>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">The through line</p>
+    <h2 class="h2">In every case, the answer gave no signal</h2>
+    <p>That is the single property these four failures share, and it is the reason reading more
+    carefully does not fix the problem. The invented condition was stated in the same register as
+    the real one. The fabricated citation was formatted like a real one. The unsupported step was
+    set out in the same sequence as the supported ones. The answer that changed three times was
+    delivered with the same assurance each time.</p>
+    <p>On SimpleQA, a benchmark collected to be hard for GPT-4, GPT-4o answered incorrectly 60.8 per cent of the time and declined to answer 1.0 per cent of the time. The gap between those two figures is
+    the whole problem in one line. The system does not go quiet at the edge of what it knows. It
+    keeps going, and it sounds the same.</p>
+    <div class="notice"><p>Which is why the checklist exists, and why its second stage is the one
+    worth the time. Separating a supported claim from an asserted one is the only step on this page
+    that does not depend on noticing something.</p></div>
+  </div>
+</section>
+
+<section class="sec-tight"><div class="wrap"><p class="eyebrow">Related</p><div class="more-grid"><a href="evaluating-ai-answers.html"><b>The checklist</b><span>Four stages and twelve checks, in the order that catches the most.</span></a><a href="ai-evaluation.html"><b>AI evaluation</b><span>What this work looks like when it is the job.</span></a><a href="expertise.html"><b>Expertise</b><span>Where domain depth changes what a reader can catch.</span></a><a href="resources.html"><b>All resources</b><span>Everything in this section.</span></a></div></div></section>
+
+<section class="sec-tight paper"><div class="wrap narrow"><p class="eyebrow">Sources</p><h2 class="h2">Every figure on this page, and where it comes from</h2><ol class="srcs"><li><b>NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile.</b><span>July 2024. Section 2.2, Confabulation. Source of the formal definition and of the finding on confabulated logic and citations that purport to justify an answer.</span><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" rel="nofollow noopener">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></li><li><b>Walters and Wilder. Fabrication and errors in the bibliographic citations generated by ChatGPT.</b><span>Scientific Reports, 7 September 2023. Source of 636 citations checked, 55 per cent and 18 per cent fabricated, and 43 per cent and 24 per cent substantive errors among the real ones.</span><a href="https://www.nature.com/articles/s41598-023-41032-5" rel="nofollow noopener">https://www.nature.com/articles/s41598-023-41032-5</a></li><li><b>Cabezas-Clavijo and Sidorenko-Bautista. Assessing the performance of 8 AI chatbots in bibliographic reference retrieval: Grok and DeepSeek outperform ChatGPT, but none are fully accurate.</b><span>23 May 2025, published in Journal of Data and Information Science. Source of 400 references, 26.5 per cent fully correct and 39.8 per cent incorrect or fabricated. Free tier configurations and a single standardised prompt.</span><a href="https://arxiv.org/abs/2505.18059" rel="nofollow noopener">https://arxiv.org/abs/2505.18059</a></li><li><b>Si, Goyal, Wu, Zhao, Feng, Daume III, Boyd-Graber. Large Language Models Help Humans Verify Truthfulness, Except When They Are Convincingly Wrong.</b><span>NAACL 2024. Source of 0.35 accuracy given a wrong explanation against a 0.49 unassisted baseline, both measured on the same subset of claims.</span><a href="https://aclanthology.org/2024.naacl-long.81/" rel="nofollow noopener">https://aclanthology.org/2024.naacl-long.81/</a></li><li><b>Kalai, Nachum, Vempala, Zhang. Why Language Models Hallucinate.</b><span>4 September 2025. Source of the logged dissertation and birthday examples and of the argument that training and evaluation reward guessing over acknowledging uncertainty.</span><a href="https://arxiv.org/abs/2509.04664" rel="nofollow noopener">https://arxiv.org/abs/2509.04664</a></li><li><b>Anthropic. Claude Opus 4.5 System Card.</b><span>November 2025. Section 4.1, Factual Questions. The percentages are labels inside Figure 4.1.A and are not in the document's text, so a text search for them returns nothing. They are the extended thinking configuration on 100Q-Hard. Also the source of the statement about external tools.</span><a href="https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf" rel="nofollow noopener">https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf</a></li><li><b>Anthropic. Reduce hallucinations.</b><span>Developer documentation, accessed 13 December 2026. The page carries no publication date. Source of the recommendation to run the same prompt several times and treat inconsistency as a signal.</span><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" rel="nofollow noopener">https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations</a></li><li><b>Wei, Karina, Chung, Jiao, Papay, Glaese, Schulman, Fedus. Measuring short-form factuality in large language models.</b><span>7 November 2024. Source of 60.8 per cent incorrect and 1.0 per cent not attempted. Collected adversarially against GPT-4 and not a general error rate.</span><a href="https://arxiv.org/abs/2411.04368" rel="nofollow noopener">https://arxiv.org/abs/2411.04368</a></li><li><b>Anthropic. Consumer Terms of Service.</b><span>Effective 8 October 2025. Source of the quoted language on material inaccuracies and apparent accuracy.</span><a href="https://www.anthropic.com/legal/consumer-terms" rel="nofollow noopener">https://www.anthropic.com/legal/consumer-terms</a></li></ol></div></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Christopher S. Cardillo</h4>
+        <p>Former attorney. AI systems development and evaluation. Scottsdale, Arizona.</p>
+        <p><a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></p>
+      </div>
+      <div><h4>The work</h4><ul><li><a href="story.html">Story</a></li><li><a href="law.html">The law years</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="ai-development.html">Development</a></li><li><a href="method.html">Method</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="credentials.html">Credentials</a></li></ul></div>
+      <div><h4>What I have built</h4><ul><li><a href="blackwells.html">Blackwell's</a></li><li><a href="culture-club.html">Culture Club</a></li><li><a href="finch-lives.html">The Finch Lives</a></li><li><a href="technology.html">Technology</a></li><li><a href="resources.html">Resources</a></li><li><a href="photographs.html">Photographs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <p class="fine">Every photograph of Christopher S. Cardillo on this site is an AI generated illustration, produced with his approval from a reference photograph he supplied. They are not photographs of real events.</p>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('navbtn'),n=document.getElementById('nav');
+if(!b||!n)return;b.addEventListener('click',function(){var o=n.dataset.open==='true';
+n.dataset.open=o?'false':'true';b.setAttribute('aria-expanded',o?'false':'true');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){n.dataset.open='false';
+b.setAttribute('aria-expanded','false');}});})();
+</script>
+</body>
+</html>
