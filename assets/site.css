@@ -56,7 +56,7 @@ a:hover{color:var(--ink)}
 .hero a:not(.btn),.band a:not(.btn),.pagehead a:not(.btn){color:var(--acc-lift)}
 .hero a:not(.btn):hover,.band a:not(.btn):hover,.pagehead a:not(.btn):hover{color:#fff}
 .band .fig figcaption,.hero .fig figcaption{color:var(--on-dark-mute)}
-.band .ticks li::before{background:var(--acc-lift)}
+.band .ticks li::before{border-color:var(--acc-lift)}
 
 /* ---------- type scale ---------- */
 .eyebrow{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.2em;
@@ -174,8 +174,8 @@ figure{margin:0}
 .ticks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:13px 44px}
 .ticks-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ticks li{position:relative;padding-left:26px;font-size:16.8px}
-.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:2px;background:var(--acc)}
-.dark .ticks li::before{background:var(--acc-lift)}
+.ticks li::before{content:"";position:absolute;left:1px;top:.52em;width:6px;height:6px;border:solid var(--acc);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.dark .ticks li::before{border-color:var(--acc-lift)}
 @media (max-width:760px){.ticks-2{grid-template-columns:1fr}}
 
 /* ---------- record table ---------- */
@@ -253,11 +253,12 @@ figure{margin:0}
 .foot{background:#0A1017;color:var(--on-dark-mute);padding:58px 0 42px;font-size:15.5px}
 .foot a{color:var(--acc-lift);text-decoration:none}
 .foot a:hover{color:#fff}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:40px}
 .foot h4{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;
   color:#fff;margin:0 0 16px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .foot .fine{margin:40px 0 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
+@media (max-width:1100px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
 @media (max-width:860px){.foot-grid{grid-template-columns:1fr;gap:34px}}
 
 @media (max-width:620px){
@@ -474,3 +475,6 @@ main p a:not(.btn):hover{background-size:100% 1.5px}
   .fail h3{font-size:24px}.samp{padding:20px 22px}.samp-body{font-size:18px}}
 @media print{.mast,.foot,.scorebar button,.more-grid{display:none}
   .stage,.fail{border-color:#999;break-inside:avoid}}
+
+.presslist{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.presslist li{font-size:17.5px}
