@@ -64,6 +64,12 @@ a:hover{color:var(--ink)}
 .dark .eyebrow{color:var(--acc-lift)}
 .h1{font-size:clamp(38px,5.4vw,66px);margin:0 0 20px}
 .h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 20px}
+.h1sub{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.1vw,38px);line-height:1.1;letter-spacing:-.012em;margin:0 0 18px;text-wrap:balance}
+.role{font-family:var(--sans);font-size:clamp(15px,1.25vw,17px);font-weight:600;letter-spacing:.01em;margin:0 0 10px}
+.hero .role{color:var(--acc-lift)}
+.bio{font-size:16.5px;line-height:1.6;max-width:62ch;margin:26px 0 0}
+.hero .bio{color:var(--on-dark-mute)}
+
 .h3{font-size:clamp(21px,2vw,26px);margin:0 0 12px}
 .lead{font-size:clamp(19px,1.6vw,22px);line-height:1.6;color:var(--muted);max-width:66ch;margin:0 0 28px}
 .dark .lead{color:var(--on-dark-mute)}
@@ -406,3 +412,16 @@ main p a:not(.btn):hover{background-size:100% 1.5px}
 /* ---------- a quieter rhythm between sections ---------- */
 .sec{padding:clamp(64px,8vw,104px) 0}
 .sec-tight{padding:clamp(44px,5vw,70px) 0}
+
+/* Cycle 4: name-as-H1 hero. Recover the vertical space the role line and
+   positioning subhead add, so the call to action stays above the fold on phones. */
+@media (max-width:620px){
+  .hero .wrap{padding-top:48px}
+  .hero .eyebrow{margin:0 0 12px}
+  .hero .h1{margin:0 0 10px}
+  .hero .role{margin:0 0 6px}
+  .hero .h1sub{font-size:22px;margin:0 0 10px}
+  .hero .lead{margin:0 0 16px}
+  .hero .btns{margin-top:16px}
+  .hero .bio{margin:18px 0 0}
+}
