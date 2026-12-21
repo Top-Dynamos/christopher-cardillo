@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing an AI evaluation task | Christopher S. Cardillo</title>
+<meta name="description" content="How to write an AI evaluation task that separates two models, and what the evidence says about position and verbosity bias in model judges.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://christophercardillo.net/ai-evaluation-task-design.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Designing an AI evaluation task | Christopher S. Cardillo">
+<meta property="og:description" content="How to write an AI evaluation task that separates two models, and what the evidence says about position and verbosity bias in model judges.">
+<meta property="og:url" content="https://christophercardillo.net/ai-evaluation-task-design.html">
+<meta property="og:site_name" content="Christopher S. Cardillo">
+<meta property="og:image" content="https://christophercardillo.net/img/csc-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1620">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://christophercardillo.net/#person", "name": "Christopher S. Cardillo", "alternateName": ["Christopher Cardillo", "Chris Cardillo"], "url": "https://christophercardillo.net/", "email": "thegoldenfinch@gmail.com", "jobTitle": "AI systems development and evaluation, legal and commercial subject matter expert, applied AI research", "description": "Christopher S. Cardillo of Scottsdale, Arizona evaluates AI model output and directs the development of AI assisted software, after approximately twenty five years of professional legal experience. He specified and directed three production platforms: Blackwell Picks, Culture Club by FTC and The Finch Lives. He works on expert level prompts and analytical tasks, comparative ranking of AI generated responses, factual verification, evaluation criteria and benchmark design, and assessment of legal, commercial and business reasoning.", "disambiguatingDescription": "Christopher S. Cardillo of Scottsdale, Arizona: a former attorney of about twenty five years who now evaluates AI model output and directs AI assisted software development, and who states that he specified and directed the build of three live platforms, Blackwell's, Culture Club by FTC and The Finch Lives. He is not the Christopher Cardillo who practises construction and commercial litigation at Colligan Law in Buffalo, New York: that attorney was admitted to the New York bar in 1994 and took his law degree at the City University of New York School of Law.", "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Scottsdale", "addressRegion": "AZ", "addressCountry": "US"}}, "knowsAbout": ["AI model training and response evaluation", "Prompt engineering and instruction development", "Expert level prompts and analytical tasks", "Comparative analysis of AI generated outputs", "Evaluation criteria and benchmark design", "Evaluation rubric and scoring criteria design", "Factual verification and error identification", "Identification of unsupported assumptions and logical inconsistencies", "Complex reasoning and problem solving", "Reasoning assessment", "AI agent and automated workflow evaluation", "Multi stage AI agent evaluation", "Iterative model and system improvement", "Research methodology and documentation", "Assessment of legal, commercial and business reasoning", "AI assisted software development", "Software specification and structured technical requirements", "Product and systems architecture", "Database architecture", "Predictive analytics and statistical model validation", "Software quality assurance and regression analysis", "Regulatory and compliance research", "Financial and commercial feasibility analysis", "Commercial transactions and negotiation"], "sameAs": ["https://thedynamotimes.com/profiles/christopher-s-cardillo", "https://topdynamos.com/legacy360/christopher-cardillo/"], "subjectOf": [{"@type": "Article", "@id": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "headline": "Christopher S. Cardillo Directs Three AI Assisted Software Builds From Specification to Production", "url": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "datePublished": "2026-12-09", "publisher": {"@type": "Organization", "name": "The Dynamo Times", "url": "https://thedynamotimes.com/"}}], "hasOccupation": {"@type": "Occupation", "name": "AI model evaluation and AI assisted software development", "occupationLocation": {"@type": "City", "name": "Scottsdale"}, "skills": "AI model training and response evaluation, expert level prompts, comparative ranking of model responses, factual verification, evaluation criteria and benchmark design, AI agent and automated workflow evaluation, reasoning assessment"}, "seeks": {"@type": "Demand", "name": "Full time employment, contract assignments, consulting engagements and project work in AI model training, expert evaluation, reasoning assessment, benchmark development, AI agent evaluation and technology development"}, "owns": [{"@type": "CreativeWork", "name": "Blackwell Picks", "description": "AI assisted predictive analytics and statistical research. Project owner, research director, AI systems development.", "url": "https://christophercardillo.net/blackwells.html"}, {"@type": "CreativeWork", "name": "Culture Club by FTC", "description": "AI assisted enterprise membership management software. Project owner, product architect.", "url": "https://christophercardillo.net/culture-club.html"}, {"@type": "CreativeWork", "name": "The Finch Lives", "description": "Custom web application taken from specification to live deployment.", "url": "https://christophercardillo.net/finch-lives.html"}], "knowsLanguage": "en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://christophercardillo.net/#website","url":"https://christophercardillo.net/","name":"Christopher S. Cardillo","publisher":{"@id":"https://christophercardillo.net/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://christophercardillo.net/"},{"@type":"ListItem","position":2,"name":"Evaluating an AI answer","item":"https://christophercardillo.net/ai-evaluation-task-design.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Designing an evaluation task that separates two models","url":"https://christophercardillo.net/ai-evaluation-task-design.html","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Top Dynamos Editorial Team","url":"https://topdynamos.com/"},"publisher":{"@id":"https://christophercardillo.net/#person"},"isPartOf":{"@id":"https://christophercardillo.net/#website"},"about":[{"@type":"Thing","name":"AI model evaluation"},{"@type":"Thing","name":"Evaluation rubric design"},{"@type":"Thing","name":"Comparative ranking of model responses"}],"inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="glyph" aria-hidden="true">CC</span>
+      <span><b>Christopher S. Cardillo</b><i>Scottsdale, Arizona</i></span>
+    </a>
+    <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="story.html">Story</a>
+        <a href="law.html">The law years</a>
+        <a href="ai-evaluation.html">AI evaluation</a>
+        <a href="ai-development.html">Development</a>
+        <a href="built.html">What I built</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="resources.html">Resources</a>
+        <a href="photographs.html">Photographs</a>
+        <a href="availability.html">Availability</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumb"><a href="./">Home</a> &rsaquo; <a href="resources.html">Resources</a> &rsaquo; Designing an evaluation task</p>
+    <h1 class="h1">Designing an evaluation task that separates two models</h1>
+    <p class="lead">Most of the effort in model evaluation goes into judging answers. The harder
+    problem sits one step earlier, in the task itself, and a task that cannot separate two models
+    has told you nothing no matter how carefully it is scored.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">The first failure</p>
+    <h2 class="h2">A task both models pass has measured nothing</h2>
+    <p class="body-lg">The instinct when writing an evaluation task is to write a good question.
+    A good question is not the goal. The goal is a question whose answers will differ in a way a
+    scorer can see, and those are not the same thing.</p>
+    <p>Ask two capable models to summarise a clear document and both will summarise it. Ask them to
+    define a term and both will define it. The scores come back close, the batch looks healthy, and
+    the exercise has produced no information about which model to use. This is the most common waste
+    in an evaluation programme and it is invisible in the results, because a task with no
+    discriminating power does not look like a failure. It looks like a tie.</p>
+    <p>A task earns its place when there is a specific thing it is possible to get wrong, and when
+    getting it wrong would change what a reader does next. That usually means the task has to carry
+    a trap: a fact that is nearly right, a premise that does not hold, a question whose obvious
+    reading is the wrong one, a request that cannot be satisfied from the material supplied. The
+    trap is not a trick. It is the thing being measured.</p>
+    <p>A practical test before a task goes into a batch: write down, in one sentence, what a weak
+    answer would do that a strong answer would not. If that sentence cannot be written, the task is
+    not ready, and no amount of rubric work afterwards will rescue it.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">What the evidence says about the scorer</p>
+    <h2 class="h2">If a model does the scoring, the seat matters</h2>
+    <p class="body-lg">Where a model judges which of two answers is better, the order the answers
+    are shown in changes the verdict often enough to matter.</p>
+    <p>The MT-Bench study measured this directly. The authors built two similar answers to each of
+    their questions, then asked each judge for a verdict twice, swapping which answer came first.
+    Consistency is the share of cases where the judge said the same thing both times. On their
+    default prompt, GPT-4 was consistent 65.0 per cent of the time, GPT-3.5 46.2 per cent, and
+    Claude-v1 23.8 per cent. The paper's own summary is that only one of the judges tested was
+    consistent in more than 60 per cent of cases.</p>
+    <p>Two things about those numbers. The pairs were deliberately close: both answers came from the
+    same model sampled twice, so this is the hardest case for a judge rather than a typical one, and
+    on clearly unequal answers the figures would be better. And the paper does not state how many
+    pairs were tested, so the precision of the percentages should not be read as precision of the
+    estimate. What survives both caveats is the direction: position is doing work that the rubric
+    never asked it to do.</p>
+    <p>The handling is cheap. Run every pairwise comparison twice with the positions swapped, and
+    treat a flipped verdict as a tie rather than a result. A programme that does not do this is
+    reporting a number that is partly an artefact of a seating plan.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">What the evidence says about the scorer</p>
+    <h2 class="h2">Length reads as quality unless the task stops it</h2>
+    <p class="body-lg">The same study ran an attack that is worth knowing about because it is so
+    easy to trigger by accident.</p>
+    <p>The authors took answers that contained a numbered list and expanded them: the list was made
+    longer and more repetitive without adding information. They then asked the judges to compare the
+    padded answer with the original. Claude-v1 and GPT-3.5 preferred the padded answer 91.3 per cent
+    of the time. GPT-4 did so 8.7 per cent of the time. The set was small, 23 answers, and the
+    attack was built on purpose to exploit the behaviour, so this is a demonstration that the
+    failure exists rather than a measurement of how often it occurs in ordinary use.</p>
+    <p>It matters for task design rather than for scoring. A task that invites a list invites
+    padding, and padding scores well. If the task can be written so that the correct answer is short
+    and a longer answer is necessarily worse, the bias has nowhere to act. Where that is not
+    possible, the rubric has to name length explicitly as something that does not count, and the
+    scorer has to be given the two answers at comparable length wherever the material allows it.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">The instrument nobody calibrates</p>
+    <h2 class="h2">The rubric is the measuring device, and it is usually untested</h2>
+    <p class="body-lg">A rubric is an instrument. An instrument that two careful people read
+    differently is not measuring the model, it is measuring who happened to score that item.</p>
+    <p>There is a way to check this, and it is old: have two scorers mark the same items
+    independently and measure how often they agree beyond what chance would produce. The practice is
+    well established in research and it is still frequently skipped. A 2026 survey of twenty five
+    years of annotation work across 665 papers in the ACL Anthology found that 226 of them, 34.0 per
+    cent, named no agreement coefficient anywhere in the full text, and that 84.1 per cent did not
+    put one in the abstract. Of those that did report a figure, Cohen's kappa accounted for 259
+    papers, 38.9 per cent, frequently in settings where its assumptions do not hold, while the
+    measure suited to continuous scales appeared in 16 papers, 2.4 per cent. Fewer than 5 per cent
+    reported a confidence interval.</p>
+    <p>That survey is about published research rather than about private evaluation programmes, so
+    it is evidence about the norms of a field and not a measurement of any particular team. Read it
+    as a warning rather than as a verdict: if work written to be scrutinised by reviewers skips this
+    step at that rate, work written to meet a deadline will skip it more.</p>
+    <p>The remedy is small and unpopular. Before a rubric is used on a batch, two people score the
+    same ten items without conferring, and the disagreements are read rather than averaged. Each
+    disagreement is either a scorer who misread the rubric, which is a training problem, or a rubric
+    that admits two readings, which is a writing problem. Both are cheap to fix at ten items and
+    expensive to fix at a thousand.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">A note on the agreement figure people quote</p>
+    <h2 class="h2">Agreeing with people is not the same as being right</h2>
+    <p class="body-lg">The best known finding from the MT-Bench work is that strong model judges
+    reach over 80 per cent agreement with human preferences, which the authors describe as the same
+    level of agreement humans reach with each other. The figure is real and it is frequently
+    misread.</p>
+    <p>It is agreement on which answer people prefer. It is not agreement on which answer is
+    correct. Where the two come apart, and they come apart most on exactly the material a
+    professional cares about, a judge that matches human preference will reproduce the preference
+    rather than catch the error. The number is a reason to use model judges for triage at volume. It
+    is not a reason to let one stand as the final word on an answer that carries consequences.</p>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">Before a task goes into a batch</p>
+    <h2 class="h2">Six checks</h2>
+    <p class="lead">None of these require tooling. All of them are faster than discovering the
+    problem after a thousand items have been scored.</p>
+    <div class="stages">
+      <article class="stage"><p class="n">01.</p><h3>One sentence on what a weak answer does</h3><p class="stage-lead">If it cannot be written, the task has no discriminating power and belongs in the bin rather than the batch.</p></article>
+      <article class="stage"><p class="n">02.</p><h3>A named failure the task can actually catch</h3><p class="stage-lead">A nearly right fact, a premise that does not hold, a request the supplied material cannot satisfy. Name it before writing the rubric.</p></article>
+      <article class="stage"><p class="n">03.</p><h3>Positions swapped on every comparison</h3><p class="stage-lead">Run it both ways and treat a flipped verdict as a tie. A verdict that depends on the order is not a verdict.</p></article>
+      <article class="stage"><p class="n">04.</p><h3>Length neutralised</h3><p class="stage-lead">Either the task makes a longer answer worse, or the rubric says in words that length does not count.</p></article>
+      <article class="stage"><p class="n">05.</p><h3>Two scorers, ten items, read the disagreements</h3><p class="stage-lead">Each one is either a training problem or a rubric that admits two readings. Fix it at ten, not at a thousand.</p></article>
+      <article class="stage"><p class="n">06.</p><h3>The answer key written before the answers arrive</h3><p class="stage-lead">A key written afterwards is a description of what the models produced rather than a standard they were measured against.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Limits</p>
+    <h2 class="h2">What this will not do for you</h2>
+    <p>It will not tell you how many items a batch needs. That depends on how large a difference
+    matters to you and how noisy the scoring turns out to be, and both are properties of your
+    programme rather than of the method.</p>
+    <p>It will not substitute for subject knowledge. The trap in a good task is usually a thing only
+    someone who does the work would think to put there, and that is the part that cannot be
+    delegated to a template.</p>
+    <p>And it will not make a model judge safe for high consequence decisions. The evidence above is
+    about where judges fail in measurable ways. The failures that cost the most are the ones nobody
+    has thought to measure yet.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Sources</p>
+    <h2 class="h2">Every figure on this page, and where it comes from</h2>
+    <p>Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li, Li, Xing, Zhang, Gonzalez, Stoica. Judging
+    LLM-as-a-Judge with MT-Bench and Chatbot Arena. NeurIPS 2023, Datasets and Benchmarks Track.
+    Source of the position consistency figures of 65.0 per cent for GPT-4, 46.2 per cent for GPT-3.5
+    and 23.8 per cent for Claude-v1 on the default prompt, taken from the paper's Table 2, and of
+    the statement that only GPT-4 was consistent in more than 60 per cent of cases. Also the source
+    of the repetitive list attack figures of 91.3 per cent for Claude-v1 and GPT-3.5 and 8.7 per
+    cent for GPT-4 across 23 answers, and of the finding that strong judges reach over 80 per cent
+    agreement with human preferences, at the same level humans agree with each other. The paired
+    answers were two samples from one model at temperature 0.7, so they were close in quality, and
+    the paper does not state how many pairs were tested.
+    <a href="https://arxiv.org/abs/2306.05685" rel="noopener" target="_blank">https://arxiv.org/abs/2306.05685</a></p>
+    <p>Al-Khalifa. Twenty-Five Years of Inter-Annotator Agreement in NLP: A Systematic Survey of
+    Trends, Metrics, and Reporting Practices. Proceedings of the 15th IJCNLP and 5th AACL, Volume 1,
+    November 2026, pages 579 to 602. Source of the 665 papers surveyed from the ACL Anthology
+    between 1999 and 2026, of the 226 papers and 34.0 per cent that name no agreement coefficient in
+    the full text, of the 84.1 per cent that omit one from the abstract, of Cohen's kappa at 259
+    papers and 38.9 per cent, of the intraclass correlation coefficient at 16 papers and 2.4 per
+    cent, and of the finding that fewer than 5 per cent report confidence intervals. The survey
+    covers published research, not private evaluation programmes.
+    <a href="https://aclanthology.org/2026.aacl-long.27/" rel="noopener" target="_blank">https://aclanthology.org/2026.aacl-long.27/</a></p>
+    <p class="sm">Every figure above was read from the cited source rather than recalled. Where a
+    source states a caveat about what its numbers do and do not measure, that caveat is reproduced
+    here rather than dropped.</p>
+  </div>
+</section>
+
+</main>
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.ck'));
+  var out=document.getElementById('ckn'), clear=document.getElementById('ckclear');
+  if(!boxes.length||!out) return;
+  function upd(){out.textContent=boxes.filter(function(b){return b.checked;}).length;}
+  boxes.forEach(function(b){b.addEventListener('change',upd);});
+  if(clear) clear.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});upd();});
+  upd();
+})();
+</script>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Christopher S. Cardillo</h4>
+        <p>Former attorney. AI systems development and evaluation. Scottsdale, Arizona.</p>
+        <p><a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></p>
+      </div>
+      <div><h4>The work</h4><ul><li><a href="story.html">Story</a></li><li><a href="law.html">The law years</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="ai-development.html">Development</a></li><li><a href="method.html">Method</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="credentials.html">Credentials</a></li></ul></div>
+      <div><h4>What I have built</h4><ul><li><a href="blackwells.html">Blackwell's</a></li><li><a href="culture-club.html">Culture Club</a></li><li><a href="finch-lives.html">The Finch Lives</a></li><li><a href="technology.html">Technology</a></li><li><a href="resources.html">Resources</a></li><li><a href="photographs.html">Photographs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Published about this work</h4><ul><li><a href="https://thedynamotimes.com/profiles/christopher-s-cardillo" rel="nofollow sponsored">Dynamo Times profile</a></li><li><a href="https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-model-evaluation" rel="nofollow sponsored">On AI model evaluation</a></li><li><a href="https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds" rel="nofollow sponsored">On the three builds</a></li></ul><p class="sm">Published by The Dynamo Times, a Top Dynamos publication. Not independent coverage.</p></div>
+    </div>
+    <p class="fine">Every photograph of Christopher S. Cardillo on this site is an AI generated illustration, produced with his approval from a reference photograph he supplied. They are not photographs of real events.</p>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('navbtn'),n=document.getElementById('nav');
+if(!b||!n)return;b.addEventListener('click',function(){var o=n.dataset.open==='true';
+n.dataset.open=o?'false':'true';b.setAttribute('aria-expanded',o?'false':'true');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){n.dataset.open='false';
+b.setAttribute('aria-expanded','false');}});})();
+</script>
+</body>
+</html>
