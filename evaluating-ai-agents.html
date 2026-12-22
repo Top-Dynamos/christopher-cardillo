@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating an AI agent | Christopher S. Cardillo</title>
+<meta name="description" content="Why evaluating a multi step agent differs from judging one answer, what the published benchmarks measure, and how to score a run not a result.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://christophercardillo.net/evaluating-ai-agents.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Evaluating an AI agent | Christopher S. Cardillo">
+<meta property="og:description" content="Why evaluating a multi step agent differs from judging one answer, what the published benchmarks measure, and how to score a run not a result.">
+<meta property="og:url" content="https://christophercardillo.net/evaluating-ai-agents.html">
+<meta property="og:site_name" content="Christopher S. Cardillo">
+<meta property="og:image" content="https://christophercardillo.net/img/csc-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1620">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://christophercardillo.net/#person", "name": "Christopher S. Cardillo", "alternateName": ["Christopher Cardillo", "Chris Cardillo"], "url": "https://christophercardillo.net/", "email": "thegoldenfinch@gmail.com", "jobTitle": "AI systems development and evaluation, legal and commercial subject matter expert, applied AI research", "description": "Christopher S. Cardillo of Scottsdale, Arizona evaluates AI model output and directs the development of AI assisted software, after approximately twenty five years of professional legal experience. He specified and directed three production platforms: Blackwell Picks, Culture Club by FTC and The Finch Lives. He works on expert level prompts and analytical tasks, comparative ranking of AI generated responses, factual verification, evaluation criteria and benchmark design, and assessment of legal, commercial and business reasoning.", "disambiguatingDescription": "Christopher S. Cardillo of Scottsdale, Arizona: a former attorney of about twenty five years who now evaluates AI model output and directs AI assisted software development, and who states that he specified and directed the build of three live platforms, Blackwell's, Culture Club by FTC and The Finch Lives. He is not the Christopher Cardillo who practises construction and commercial litigation at Colligan Law in Buffalo, New York: that attorney was admitted to the New York bar in 1994 and took his law degree at the City University of New York School of Law.", "homeLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Scottsdale", "addressRegion": "AZ", "addressCountry": "US"}}, "knowsAbout": ["AI model training and response evaluation", "Prompt engineering and instruction development", "Expert level prompts and analytical tasks", "Comparative analysis of AI generated outputs", "Evaluation criteria and benchmark design", "Evaluation rubric and scoring criteria design", "Factual verification and error identification", "Identification of unsupported assumptions and logical inconsistencies", "Complex reasoning and problem solving", "Reasoning assessment", "AI agent and automated workflow evaluation", "Multi stage AI agent evaluation", "Iterative model and system improvement", "Research methodology and documentation", "Assessment of legal, commercial and business reasoning", "AI assisted software development", "Software specification and structured technical requirements", "Product and systems architecture", "Database architecture", "Predictive analytics and statistical model validation", "Software quality assurance and regression analysis", "Regulatory and compliance research", "Financial and commercial feasibility analysis", "Commercial transactions and negotiation"], "sameAs": ["https://thedynamotimes.com/profiles/christopher-s-cardillo", "https://topdynamos.com/legacy360/christopher-cardillo/"], "subjectOf": [{"@type": "Article", "@id": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "headline": "Christopher S. Cardillo Directs Three AI Assisted Software Builds From Specification to Production", "url": "https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds", "datePublished": "2026-12-09", "publisher": {"@type": "Organization", "name": "The Dynamo Times", "url": "https://thedynamotimes.com/"}}], "hasOccupation": {"@type": "Occupation", "name": "AI model evaluation and AI assisted software development", "occupationLocation": {"@type": "City", "name": "Scottsdale"}, "skills": "AI model training and response evaluation, expert level prompts, comparative ranking of model responses, factual verification, evaluation criteria and benchmark design, AI agent and automated workflow evaluation, reasoning assessment"}, "seeks": {"@type": "Demand", "name": "Full time employment, contract assignments, consulting engagements and project work in AI model training, expert evaluation, reasoning assessment, benchmark development, AI agent evaluation and technology development"}, "owns": [{"@type": "CreativeWork", "name": "Blackwell Picks", "description": "AI assisted predictive analytics and statistical research. Project owner, research director, AI systems development.", "url": "https://christophercardillo.net/blackwells.html"}, {"@type": "CreativeWork", "name": "Culture Club by FTC", "description": "AI assisted enterprise membership management software. Project owner, product architect.", "url": "https://christophercardillo.net/culture-club.html"}, {"@type": "CreativeWork", "name": "The Finch Lives", "description": "Custom web application taken from specification to live deployment.", "url": "https://christophercardillo.net/finch-lives.html"}], "knowsLanguage": "en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://christophercardillo.net/#website","url":"https://christophercardillo.net/","name":"Christopher S. Cardillo","publisher":{"@id":"https://christophercardillo.net/#person"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://christophercardillo.net/"},{"@type":"ListItem","position":2,"name":"Evaluating an AI answer","item":"https://christophercardillo.net/evaluating-ai-agents.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Evaluating an agent, not an answer","url":"https://christophercardillo.net/evaluating-ai-agents.html","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Top Dynamos Editorial Team","url":"https://topdynamos.com/"},"publisher":{"@id":"https://christophercardillo.net/#person"},"isPartOf":{"@id":"https://christophercardillo.net/#website"},"about":[{"@type":"Thing","name":"AI agent evaluation"},{"@type":"Thing","name":"Multi stage workflow evaluation"},{"@type":"Thing","name":"Agent reliability measurement"}],"inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="glyph" aria-hidden="true">CC</span>
+      <span><b>Christopher S. Cardillo</b><i>Scottsdale, Arizona</i></span>
+    </a>
+    <button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="story.html">Story</a>
+        <a href="law.html">The law years</a>
+        <a href="ai-evaluation.html">AI evaluation</a>
+        <a href="ai-development.html">Development</a>
+        <a href="built.html">What I built</a>
+        <a href="expertise.html">Expertise</a>
+        <a href="resources.html">Resources</a>
+        <a href="photographs.html">Photographs</a>
+        <a href="availability.html">Availability</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <p class="crumb"><a href="./">Home</a> &rsaquo; <a href="resources.html">Resources</a> &rsaquo; Evaluating an agent</p>
+    <h1 class="h1">Evaluating an agent, not an answer</h1>
+    <p class="lead">An answer is judged once. An agent has to be right at every step, every
+    time, and the methods that work on a single answer quietly stop working the moment there is
+    more than one step.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Why the old method breaks</p>
+    <h2 class="h2">One good run proves almost nothing</h2>
+    <p class="body-lg">A single answer either holds up or it does not, and a careful reader can
+    decide which. An agent that books a flight, files a claim or edits a record produces a
+    different thing: a sequence, where each step depends on the last and only the end state is
+    visible.</p>
+    <p>Two problems follow. The first is that a correct result can come from a wrong path. An
+    agent that takes four unnecessary steps, misreads a screen, recovers by accident and lands on
+    the right answer scores the same as one that did it properly. Judge the outcome alone and you
+    cannot tell them apart, and the second one will fail the first time the accident does not
+    happen.</p>
+    <p>The second is more serious and it is arithmetic. Whatever the chance of a step going
+    wrong, a long task gives it many chances. A demonstration shows the run that worked. Nobody
+    films the other nineteen.</p>
+    <p>So the question for an agent is not whether it can do the task. It is how often it does
+    the task, and what it does on the occasions when it does not.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">The measurement that exposes it</p>
+    <h2 class="h2">Ask whether it succeeds every time, not whether it can succeed</h2>
+    <p class="body-lg">There is a published metric for exactly this, and the gap it reveals is
+    larger than most people expect.</p>
+    <p>The tau-bench work defines <b>pass^k</b> as the probability that an agent succeeds on all
+    k independent attempts at the same task. It is deliberately the opposite of the more familiar
+    pass@k, which asks whether at least one of k attempts succeeded. One measures whether the
+    thing is possible. The other measures whether you can rely on it.</p>
+    <p>On their retail domain, the strongest agent they tested, GPT-4o with function calling,
+    succeeded 61.2 per cent of the time on a single attempt. On their airline domain the same
+    agent managed 35.2 per cent. Then they ran each task eight times. On retail, the share of
+    tasks the agent got right on all eight attempts fell below 25 per cent.</p>
+    <p>Read that again as a practical statement. On roughly six tasks in ten it could do the job.
+    On fewer than one in four could it do the job every time. The authors' conclusion is that
+    agents of this kind lack the consistency and rule following needed to build real applications
+    on.</p>
+    <p>Two caveats that matter. These are benchmark figures for specific models at a point in
+    time, and models move. And pass^k is a demanding measure by design: eight consecutive
+    successes is a high bar, which is the point of it, not a flaw in it. What does not change with
+    the model is the shape of the finding, that single attempt scores overstate reliability, and
+    the overstatement grows with the number of attempts you care about.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">The distance from a demonstration</p>
+    <h2 class="h2">The gap between what an agent can do and what a person does</h2>
+    <p class="body-lg">The second published number worth carrying is the comparison with a human
+    doing the same work.</p>
+    <p>WebArena, from Carnegie Mellon, put agents into working replicas of four kinds of site: an
+    online shop, a forum, a software development platform and a content management system, with
+    812 tasks built from 241 templates. The best GPT-4 based agent completed <b>14.41 per
+    cent</b> of tasks end to end. Human participants given the same tasks completed <b>78.24 per
+    cent</b>.</p>
+    <p>The environments are self hosted replicas rather than the live web, so this is not a
+    measurement of any particular product. It is a measurement of the distance between a task an
+    agent can be shown doing and a task an agent finishes unattended, and that distance was more
+    than five to one.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">What the failures look like</p>
+    <h2 class="h2">They stop early, misread the screen, and loop</h2>
+    <p class="body-lg">The useful part of the WebArena work is not the score. It is the account
+    of how the runs went wrong, because the failures are recognisable rather than exotic.</p>
+    <p><b>Giving up on work that was possible.</b> GPT-4 declared 54.9 per cent of feasible tasks
+    impossible. The authors trace this mainly to a hint in the instructions telling the agent some
+    tasks could not be done, which is itself the lesson: a line in the prompt intended to prevent
+    one failure produced a larger one, and only a run by run review would have caught it.</p>
+    <p><b>Not seeing what is on the screen.</b> Agents overlooked details in front of them, in
+    one case a search term that had already been entered.</p>
+    <p><b>Repeating until the limit.</b> Having misread the state, an agent would issue the same
+    action again and again until it hit the step cap. From the outside this looks like a timeout.
+    From the inside it is a model that cannot tell it has already done the thing.</p>
+    <p>None of these are visible in a final answer. All of them are visible in a transcript of
+    the run, which is the argument for keeping one.</p>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="wrap">
+    <p class="eyebrow">How to evaluate one</p>
+    <h2 class="h2">Six things to do differently</h2>
+    <p class="lead">Everything here follows from one idea: the unit being judged is the run, not
+    the result.</p>
+    <div class="stages">
+      <article class="stage"><p class="n">01.</p><h3>Run every task many times</h3><p class="stage-lead">A single run tells you the task is possible. Report how often it succeeded, not that it succeeded.</p></article>
+      <article class="stage"><p class="n">02.</p><h3>Score all attempts succeeding, not any</h3><p class="stage-lead">If the agent will be trusted unattended, the number that matters is how often it is right every time, not how often it is ever right.</p></article>
+      <article class="stage"><p class="n">03.</p><h3>Keep the transcript and read it</h3><p class="stage-lead">A right answer by the wrong route is a failure that has not happened yet. You can only see the route in the log.</p></article>
+      <article class="stage"><p class="n">04.</p><h3>Count the stops separately from the errors</h3><p class="stage-lead">Giving up on a possible task, looping to the step limit and producing a wrong result are three different faults with three different fixes.</p></article>
+      <article class="stage"><p class="n">05.</p><h3>Test the instructions as part of the system</h3><p class="stage-lead">A line added to prevent one failure can cause a worse one. The prompt is not a setting, it is a component, and it needs its own before and after.</p></article>
+      <article class="stage"><p class="n">06.</p><h3>Decide in advance what counts as done</h3><p class="stage-lead">Write the end state before the run. Agents are good at producing something that resembles completion.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Limits</p>
+    <h2 class="h2">What this will not do for you</h2>
+    <p>It will not tell you how many repetitions are enough. That depends on how costly a failure
+    is in your setting, and no benchmark can answer it for you.</p>
+    <p>It will not transfer benchmark numbers to your system. The figures above describe specific
+    agents on specific test environments. They are useful as a shape and misleading as a forecast.</p>
+    <p>And it will not catch the failure that only appears in front of a real user, under time
+    pressure, on the day the upstream system returns something it has never returned before. The
+    purpose of measuring reliability carefully is to shrink that category, not to pretend it is
+    empty.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="eyebrow">Sources</p>
+    <h2 class="h2">Every figure on this page, and where it comes from</h2>
+    <p>Yao, Shinn, Razavi, Narasimhan. tau-bench: A Benchmark for Tool Agent User Interaction in
+    Real World Domains. Sierra. Source of the definition of pass^k as the probability that an
+    agent succeeds on all k independent trials of a task, of the single attempt success rates of
+    61.2 per cent on the retail domain and 35.2 per cent on the airline domain for GPT-4o with
+    function calling, of the finding that success on all eight attempts falls below 25 per cent on
+    retail, and of the authors' conclusion about consistency and rule following. The figures are
+    for particular models on these two domains at the time of the paper.
+    <a href="https://arxiv.org/abs/2406.12045" rel="noopener" target="_blank">https://arxiv.org/abs/2406.12045</a></p>
+    <p>Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk, Fried, Alon, Neubig. WebArena: A
+    Realistic Web Environment for Building Autonomous Agents. Carnegie Mellon University, ICLR
+    2024. Source of the 812 tasks built from 241 templates across four self hosted web
+    applications, of the best GPT-4 based agent's end to end success rate of 14.41 per cent
+    against 78.24 per cent for human participants, of the finding that GPT-4 wrongly judged 54.9
+    per cent of feasible tasks impossible, which the authors attribute mainly to a hint in the
+    instructions, and of the described failures of overlooking an already entered search term and
+    repeating an action to the step limit. The environments are self hosted replicas, not live
+    commercial sites.
+    <a href="https://arxiv.org/abs/2307.13854" rel="noopener" target="_blank">https://arxiv.org/abs/2307.13854</a></p>
+    <p class="sm">Every figure above was read from the cited source rather than recalled, and
+    each source's own statement of what its numbers do and do not cover is reproduced here rather
+    than dropped.</p>
+  </div>
+</section>
+
+</main>
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.ck'));
+  var out=document.getElementById('ckn'), clear=document.getElementById('ckclear');
+  if(!boxes.length||!out) return;
+  function upd(){out.textContent=boxes.filter(function(b){return b.checked;}).length;}
+  boxes.forEach(function(b){b.addEventListener('change',upd);});
+  if(clear) clear.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;});upd();});
+  upd();
+})();
+</script>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Christopher S. Cardillo</h4>
+        <p>Former attorney. AI systems development and evaluation. Scottsdale, Arizona.</p>
+        <p><a href="mailto:thegoldenfinch@gmail.com">thegoldenfinch@gmail.com</a></p>
+      </div>
+      <div><h4>The work</h4><ul><li><a href="story.html">Story</a></li><li><a href="law.html">The law years</a></li><li><a href="ai-evaluation.html">AI evaluation</a></li><li><a href="ai-development.html">Development</a></li><li><a href="method.html">Method</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="credentials.html">Credentials</a></li></ul></div>
+      <div><h4>What I have built</h4><ul><li><a href="blackwells.html">Blackwell's</a></li><li><a href="culture-club.html">Culture Club</a></li><li><a href="finch-lives.html">The Finch Lives</a></li><li><a href="technology.html">Technology</a></li><li><a href="resources.html">Resources</a></li><li><a href="photographs.html">Photographs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Published about this work</h4><ul><li><a href="https://thedynamotimes.com/profiles/christopher-s-cardillo" rel="nofollow sponsored">Dynamo Times profile</a></li><li><a href="https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-model-evaluation" rel="nofollow sponsored">On AI model evaluation</a></li><li><a href="https://thedynamotimes.com/press-releases/christopher-s-cardillo-ai-assisted-software-builds" rel="nofollow sponsored">On the three builds</a></li></ul><p class="sm">Published by The Dynamo Times, a Top Dynamos publication. Not independent coverage.</p></div>
+    </div>
+    <p class="fine">Every photograph of Christopher S. Cardillo on this site is an AI generated illustration, produced with his approval from a reference photograph he supplied. They are not photographs of real events.</p>
+  </div>
+</footer>
+<script>
+(function(){var b=document.getElementById('navbtn'),n=document.getElementById('nav');
+if(!b||!n)return;b.addEventListener('click',function(){var o=n.dataset.open==='true';
+n.dataset.open=o?'false':'true';b.setAttribute('aria-expanded',o?'false':'true');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){n.dataset.open='false';
+b.setAttribute('aria-expanded','false');}});})();
+</script>
+</body>
+</html>
