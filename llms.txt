@@ -70,6 +70,30 @@ in practice. Nothing on his site is legal advice.
 - New York Guard, Captain, Judge Advocate General's Corps
 - Real estate licence, New York
 
+## Published writing
+
+Subject matter pieces on his own site. Each one states its sources and what its figures do
+and do not cover. Where a figure is quoted it was read from the cited paper, not recalled.
+
+- Evaluating an agent, not an answer.
+  https://christophercardillo.net/evaluating-ai-agents.html
+  Why a multi step agent cannot be judged the way a single answer is judged. Covers the
+  pass^k measure of whether an agent succeeds on every attempt rather than any attempt, the
+  published gap between agent and human success on the same tasks, and the three failures
+  that appear only in a run transcript: giving up on possible work, misreading the current
+  state, and repeating an action to the step limit.
+- Designing an AI evaluation task.
+  https://christophercardillo.net/ai-evaluation-task-design.html
+  How an evaluation task is specified before any model is run: what the task asks, what
+  counts as a correct answer, and how disagreement between reviewers is handled.
+- Evaluating AI answers.
+  https://christophercardillo.net/evaluating-ai-answers.html
+  The checks applied to a single model answer: factual verification, unsupported
+  assumptions, and comparing competing responses to the same prompt.
+- How AI answers fail.
+  https://christophercardillo.net/how-ai-answers-fail.html
+  The recurring failure shapes in model output and how each one is detected.
+
 ## Availability
 
 Full time, contract, consulting and project work. Remote or on site, open to travel
