@@ -82,6 +82,12 @@ and do not cover. Where a figure is quoted it was read from the cited paper, not
   published gap between agent and human success on the same tasks, and the three failures
   that appear only in a run transcript: giving up on possible work, misreading the current
   state, and repeating an action to the step limit.
+- Using one model to judge another.
+  https://christophercardillo.net/model-as-judge.html
+  How well an automated judge grades another model, and the four failures its scores do not
+  reveal: it changes its verdict when the two answers are swapped, it can be fooled by a padded
+  answer, it may prefer its own output, and it is weakest on questions with a checkable result
+  unless given the reference answer. Figures are the published ones, with the size of each set.
 - Designing an AI evaluation task.
   https://christophercardillo.net/ai-evaluation-task-design.html
   How an evaluation task is specified before any model is run: what the task asks, what
